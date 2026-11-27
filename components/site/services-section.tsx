@@ -52,7 +52,7 @@ export function ServicesSection({ services }: { services: PublicService[] }) {
                   aria-hidden="true"
                   className="h-px flex-1 bg-gold-500/30"
                 />
-                <span className="text-xs font-semibold uppercase tracking-wide text-navy-900/50">
+                <span className="text-xs font-semibold uppercase tracking-wide text-navy-900/70">
                   {group.items.length}{" "}
                   {group.items.length === 1 ? "serviço" : "serviços"}
                 </span>
