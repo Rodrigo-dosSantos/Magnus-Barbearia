@@ -63,12 +63,13 @@ export function Hero({
           💈Mais que um corte, sua identidade!
         </h1>
 
-        <h2 className="mt-8 text-balance font-display text-4xl leading-[1.05] text-gold-500 sm:text-5xl lg:text-6xl">
+        <p className="mt-8 text-balance font-display text-4xl leading-[1.05] text-gold-500 sm:text-5xl lg:text-6xl">
           A cadeira reservada para você.
-        </h2>
+        </p>
 
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-gold-100/75">
           Corte, barba e plano mensal na Magnus.
+          <br />
           Escolha o seu horário.
         </p>
 
