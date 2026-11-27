@@ -5,6 +5,7 @@ import { requireSession } from "@/lib/authz";
 const navigation = [
   { href: "/admin", label: "Painel" },
   { href: "/admin/agenda", label: "Agenda" },
+  { href: "/admin/config", label: "Configurações", ownerOnly: true },
 ];
 
 export default async function AdminLayout({
@@ -23,7 +24,9 @@ export default async function AdminLayout({
         </div>
 
         <nav className="flex flex-col gap-1" aria-label="Navegação do painel">
-          {navigation.map((item) => (
+          {navigation
+            .filter((item) => !("ownerOnly" in item) || user.role === "OWNER")
+            .map((item) => (
             <Link
               key={item.href}
               href={item.href}
