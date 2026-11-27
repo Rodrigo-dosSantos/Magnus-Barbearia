@@ -5,6 +5,7 @@ import { requireSession } from "@/lib/authz";
 const navigation = [
   { href: "/admin", label: "Painel" },
   { href: "/admin/agenda", label: "Agenda" },
+  { href: "/admin/agendamentos", label: "Agendamentos" },
   { href: "/admin/config", label: "Configurações", ownerOnly: true },
 ];
 
