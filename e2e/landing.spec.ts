@@ -6,7 +6,10 @@ test("landing apresenta a barbearia e passa no axe", async ({ page }) => {
 
   await expect(page).toHaveTitle(/Magnus Barbearia/);
   await expect(
-    page.getByRole("heading", { level: 1, name: /cadeira reservada/i }),
+    page.getByRole("heading", { level: 1, name: /mais que um corte/i }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 2, name: /cadeira reservada/i }),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Agendar horário" }),
