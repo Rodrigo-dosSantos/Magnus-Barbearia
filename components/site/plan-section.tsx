@@ -100,8 +100,7 @@ export function PlanSection({
                 </a>
 
                 <p className="mt-3 text-xs text-gold-100/75">
-                  A assinatura é paga fora do sistema. O barbeiro ativa o plano
-                  no seu cadastro.
+                  O barbeiro ativa o plano no seu cadastro.
                 </p>
               </article>
             );
