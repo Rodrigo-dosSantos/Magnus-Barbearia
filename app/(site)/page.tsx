@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Gallery } from "@/components/site/gallery";
 import { Hero } from "@/components/site/hero";
-import { HowItWorks } from "@/components/site/how-it-works";
 import { LocationSection } from "@/components/site/location-section";
 import { PlanSection } from "@/components/site/plan-section";
 import { ServicesSection } from "@/components/site/services-section";
@@ -98,7 +97,6 @@ export default async function HomePage() {
         />
         <ServicesSection services={content.services} />
         <PlanSection plans={content.plans} settings={content.settings} />
-        <HowItWorks />
         <Gallery instagramUrl={content.settings.instagramUrl} />
         <LocationSection
           addressLine={content.settings.addressLine}

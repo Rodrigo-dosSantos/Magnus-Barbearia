@@ -4,7 +4,6 @@ import { CrownMark } from "./crown-mark";
 const links = [
   { href: "#servicos", label: "Serviços" },
   { href: "#plano", label: "Plano mensal" },
-  { href: "#como-funciona", label: "Como funciona" },
   { href: "#onde-estamos", label: "Onde estamos" },
 ];
 

@@ -110,7 +110,7 @@ export function PlanSection({
           {plans.length === 1 ? (
             <aside className="rounded-3xl border border-gold-500/20 bg-white/[0.02] p-6">
               <h3 className="font-display text-xl text-gold-500">
-                Como funciona o plano
+                Sobre o plano
               </h3>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-gold-100/75">
                 <li>Pagamento na barbearia, fora do sistema.</li>
