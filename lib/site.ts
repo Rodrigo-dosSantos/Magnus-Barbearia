@@ -64,3 +64,34 @@ export function openDaysLabel(hours: HourWindow[]): string {
 
   return days.map((day) => weekdayShort[day]).join(", ");
 }
+
+export type ServiceKind = "INDIVIDUAL" | "COMBO";
+
+export type ServiceGroup<T> = {
+  kind: ServiceKind;
+  label: string;
+  items: T[];
+};
+
+const serviceKindLabels: Record<ServiceKind, string> = {
+  INDIVIDUAL: "Individual",
+  COMBO: "Combo",
+};
+
+const serviceKindOrder: ServiceKind[] = ["INDIVIDUAL", "COMBO"];
+
+export function groupServicesByKind<
+  T extends { name: string; kind: ServiceKind },
+>(services: T[]): ServiceGroup<T>[] {
+  return serviceKindOrder
+    .map((kind) => ({
+      kind,
+      label: serviceKindLabels[kind],
+      items: services
+        .filter((service) => service.kind === kind)
+        .sort((a, b) =>
+          a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" }),
+        ),
+    }))
+    .filter((group) => group.items.length > 0);
+}
