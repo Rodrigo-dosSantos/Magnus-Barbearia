@@ -24,7 +24,7 @@ export async function seedBarberAndService(
   slug = "gabriel",
 ): Promise<Seeded> {
   seedCounter += 1;
-  const phone = `+5554999${String(seedCounter).padStart(7, "0")}`;
+  const phone = `+55549${String(seedCounter).padStart(8, "0")}`;
 
   const [barber] = await sql`
     INSERT INTO barbers (name, slug, whatsapp_e164)

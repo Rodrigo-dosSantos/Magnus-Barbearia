@@ -1,0 +1,25 @@
+"use server";
+
+import { createSubscription } from "@/lib/actions/plans";
+
+export type SubscriptionFormState = {
+  error?: string;
+  success?: string;
+};
+
+export async function subscriptionFormAction(
+  _previous: SubscriptionFormState,
+  formData: FormData,
+): Promise<SubscriptionFormState> {
+  const result = await createSubscription({
+    clientId: String(formData.get("clientId") ?? ""),
+    planId: String(formData.get("planId") ?? ""),
+    startDate: String(formData.get("startDate") ?? ""),
+  });
+
+  if (!result.ok) {
+    return { error: result.message };
+  }
+
+  return { success: "Assinatura ativada." };
+}

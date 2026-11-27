@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { appointments, barbers, clients, services } from "@/db/schema";
+import { appointments, barbers, clients, plans, services, subscriptions } from "@/db/schema";
 
 export type PublicAppointment = {
   id: string;
@@ -17,6 +17,10 @@ export type PublicAppointment = {
   clientName: string;
   clientPhone: string;
   coveredByPlan: boolean;
+  planName: string | null;
+  planQuota: number | null;
+  planUsed: number | null;
+  planUsageCost: number;
 };
 
 export async function getAppointmentByToken(
@@ -38,11 +42,17 @@ export async function getAppointmentByToken(
       clientName: clients.name,
       clientPhone: clients.phoneE164,
       coveredByPlan: appointments.coveredByPlan,
+      planName: plans.name,
+      planQuota: subscriptions.quotaTotal,
+      planUsed: subscriptions.usedCount,
+      planUsageCost: appointments.planUsageCost,
     })
     .from(appointments)
     .innerJoin(clients, eq(appointments.clientId, clients.id))
     .innerJoin(services, eq(appointments.serviceId, services.id))
     .innerJoin(barbers, eq(appointments.barberId, barbers.id))
+    .leftJoin(subscriptions, eq(appointments.subscriptionId, subscriptions.id))
+    .leftJoin(plans, eq(subscriptions.planId, plans.id))
     .where(eq(appointments.token, token))
     .limit(1);
 

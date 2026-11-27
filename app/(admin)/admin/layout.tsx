@@ -9,6 +9,7 @@ const navigation = [
   { href: "/admin/clientes", label: "Clientes", ownerOnly: true },
   { href: "/admin/servicos", label: "Serviços", ownerOnly: true },
   { href: "/admin/barbeiros", label: "Barbeiros", ownerOnly: true },
+  { href: "/admin/planos", label: "Planos", ownerOnly: true },
   { href: "/admin/config", label: "Configurações", ownerOnly: true },
 ];
 

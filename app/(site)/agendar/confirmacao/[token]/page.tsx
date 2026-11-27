@@ -51,6 +51,21 @@ export default async function ConfirmationPage({
   const canSend =
     appointment.status === "PENDING" || appointment.status === "CONFIRMED";
 
+  const plan =
+    appointment.coveredByPlan &&
+    appointment.planName &&
+    appointment.planQuota !== null &&
+    appointment.planUsed !== null
+      ? {
+          name: appointment.planName,
+          used: Math.min(
+            appointment.planQuota,
+            appointment.planUsed + appointment.planUsageCost,
+          ),
+          total: appointment.planQuota,
+        }
+      : undefined;
+
   const message = buildBookingMessage({
     code,
     serviceName: appointment.serviceName,
@@ -60,6 +75,7 @@ export default async function ConfirmationPage({
     barberName: appointment.barberName,
     clientName: appointment.clientName,
     phoneE164: appointment.clientPhone,
+    plan,
   });
   const whatsappUrl = buildWhatsAppUrl(
     appointment.barberWhatsapp,
@@ -106,6 +122,9 @@ export default async function ConfirmationPage({
             <Row label="Horário" value={timeLabel} />
             <Row label="Cliente" value={appointment.clientName} />
             <Row label="WhatsApp" value={maskPhone(appointment.clientPhone)} />
+            {plan ? (
+              <Row label="Plano" value={` ·  de  usos`} />
+            ) : null}
           </dl>
 
           {canSend ? (

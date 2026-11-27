@@ -10,6 +10,7 @@ import { appointments, barbers, clients, services } from "@/db/schema";
 import { fail, ok, type ActionResult } from "@/lib/action-result";
 import { expireStalePending } from "@/lib/booking/expire";
 import { normalizePhoneBR } from "@/lib/phone";
+import { getPlanEligibility } from "@/lib/plans/eligibility";
 import {
   getAvailabilityForDate,
   type AvailabilityRequest,
@@ -157,6 +158,23 @@ export async function createPublicBooking(
     "yyyy-MM-dd",
   );
 
+  const eligibility = await getPlanEligibility({
+    phoneE164: phone,
+    serviceId: parsed.data.serviceId,
+    now,
+  });
+
+  if (
+    eligibility.isSubscriber &&
+    eligibility.serviceCovered &&
+    !eligibility.covered
+  ) {
+    return fail(
+      "QUOTA_EXHAUSTED",
+      "Seus usos do plano acabaram. Fale com o barbeiro para renovar ou agendar avulso.",
+    );
+  }
+
   const [existing] = await db
     .select({
       id: appointments.id,
@@ -250,6 +268,10 @@ export async function createPublicBooking(
           token,
           expiresAt,
           planUsageCost: service.planUsageCost,
+          coveredByPlan: eligibility.covered,
+          subscriptionId: eligibility.covered
+            ? eligibility.subscriptionId
+            : null,
         })
         .returning();
 
@@ -272,4 +294,48 @@ export async function createPublicBooking(
 
     throw error;
   }
+}
+
+export type PlanCoverageInfo = {
+  isSubscriber: boolean;
+  serviceCovered: boolean;
+  covered: boolean;
+  remainingUses: number;
+  quotaTotal: number;
+  planName: string | null;
+  usageCost: number;
+};
+
+export async function checkPlanCoverageAction(input: {
+  phone: string;
+  serviceId: string;
+}): Promise<ActionResult<PlanCoverageInfo>> {
+  const phone = normalizePhoneBR(input.phone);
+
+  if (!phone) {
+    return ok({
+      isSubscriber: false,
+      serviceCovered: false,
+      covered: false,
+      remainingUses: 0,
+      quotaTotal: 0,
+      planName: null,
+      usageCost: 1,
+    });
+  }
+
+  const eligibility = await getPlanEligibility({
+    phoneE164: phone,
+    serviceId: input.serviceId,
+  });
+
+  return ok({
+    isSubscriber: eligibility.isSubscriber,
+    serviceCovered: eligibility.serviceCovered,
+    covered: eligibility.covered,
+    remainingUses: eligibility.remainingUses,
+    quotaTotal: eligibility.quotaTotal,
+    planName: eligibility.planName,
+    usageCost: eligibility.usageCost,
+  });
 }

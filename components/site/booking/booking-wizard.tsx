@@ -6,8 +6,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
+  checkPlanCoverageAction,
   createPublicBooking,
   getAvailabilityAction,
+  type PlanCoverageInfo,
 } from "@/lib/actions/booking";
 import type { Slot } from "@/lib/scheduling/types";
 
@@ -86,6 +88,8 @@ export function BookingWizard({
   const [phone, setPhone] = useState("");
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [coverage, setCoverage] = useState<PlanCoverageInfo | null>(null);
+  const [checkingCoverage, setCheckingCoverage] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const service = services.find((item) => item.id === serviceId) ?? null;
@@ -119,6 +123,21 @@ export function BookingWizard({
     }
 
     setSlots(result.data);
+  }
+
+  async function checkCoverage(): Promise<void> {
+    if (!serviceId || phone.trim().length < 10) {
+      setCoverage(null);
+      return;
+    }
+
+    setCheckingCoverage(true);
+    const result = await checkPlanCoverageAction({ phone, serviceId });
+    setCheckingCoverage(false);
+
+    if (result.ok) {
+      setCoverage(result.data);
+    }
   }
 
   async function submit(): Promise<void> {
@@ -369,11 +388,33 @@ export function BookingWizard({
               placeholder="(54) 99999-9999"
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
+              onBlur={() => void checkCoverage()}
               required
             />
             <p className="text-xs text-navy-900/50">
               Usamos o WhatsApp para o barbeiro confirmar seu horário.
             </p>
+
+            {checkingCoverage ? (
+              <p className="text-xs text-navy-900/50">Verificando plano…</p>
+            ) : null}
+
+            {coverage?.isSubscriber ? (
+              <div
+                role="status"
+                className={`rounded-xl px-4 py-3 text-sm ${
+                  coverage.covered
+                    ? "bg-green-500/15 text-green-700"
+                    : "bg-gold-100 text-navy-900"
+                }`}
+              >
+                {coverage.serviceCovered
+                  ? coverage.covered
+                    ? `Incluso no plano ${coverage.planName} — ${coverage.remainingUses} de ${coverage.quotaTotal} usos disponíveis.`
+                    : `Seu plano ${coverage.planName} não tem usos disponíveis. Fale com o barbeiro para renovar ou agendar avulso.`
+                  : "Este serviço não está incluso no seu plano."}
+              </div>
+            ) : null}
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -400,13 +441,31 @@ export function BookingWizard({
             />
             <Row label="Cliente" value={name} />
             <Row label="WhatsApp" value={phone} />
+            {coverage?.covered ? (
+              <Row
+                label="Plano"
+                value={`${coverage.planName ?? "Mensal"} · incluso`}
+              />
+            ) : null}
           </dl>
+
+          {coverage?.serviceCovered && !coverage.covered ? (
+            <p className="rounded-xl bg-gold-100 px-4 py-3 text-sm text-navy-900">
+              Seu plano não tem usos disponíveis para este serviço. Fale com o
+              barbeiro para renovar ou agendar avulso.
+            </p>
+          ) : null}
 
           <div className="flex flex-wrap items-center gap-3">
             <Button
               type="button"
               onClick={() => void submit()}
-              disabled={submitting}
+              disabled={
+                submitting ||
+                Boolean(
+                  coverage?.serviceCovered && !coverage.covered,
+                )
+              }
             >
               {submitting ? "Reservando…" : "Confirmar reserva"}
             </Button>

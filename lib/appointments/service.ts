@@ -8,6 +8,7 @@ import {
   barbers,
   clients,
   services,
+  subscriptions,
   timeBlocks,
 } from "@/db/schema";
 import type { AppointmentStatus } from "@/db/schema";
@@ -19,6 +20,8 @@ import {
 } from "@/lib/authz-guards";
 import { expireStalePending } from "@/lib/booking/expire";
 import { normalizePhoneBR } from "@/lib/phone";
+import { getPlanEligibility } from "@/lib/plans/eligibility";
+import { consumeQuota, refundQuota } from "@/lib/plans/quota-actions";
 import {
   assertTransition,
   InvalidTransitionError,
@@ -35,10 +38,6 @@ type TransitionTarget = Extract<
   AppointmentStatus,
   "CONFIRMED" | "CANCELED" | "COMPLETED" | "NO_SHOW"
 >;
-
-type TransitionOptions = {
-  reason?: string;
-};
 
 export type ManualAppointmentResult = {
   id: string;
@@ -76,81 +75,124 @@ function forbidden(error: unknown): boolean {
   return error instanceof ForbiddenError;
 }
 
+type TransitionOptions = {
+  reason?: string;
+  overrideCoverage?: boolean;
+};
+
+type TransitionOutcome =
+  | { kind: "ok"; id: string; status: AppointmentStatus }
+  | { kind: "not_found" }
+  | { kind: "forbidden" }
+  | { kind: "invalid"; message: string }
+  | { kind: "quota"; message: string };
+
 export async function transitionAppointment(
   actor: SessionUser,
   id: string,
   to: TransitionTarget,
   options: TransitionOptions = {},
 ): Promise<ActionResult<{ id: string; status: AppointmentStatus }>> {
-  const [appointment] = await db
-    .select()
-    .from(appointments)
-    .where(eq(appointments.id, id))
-    .limit(1);
+  const outcome = await db.transaction(
+    async (tx): Promise<TransitionOutcome> => {
+      const [appointment] = await tx
+        .select()
+        .from(appointments)
+        .where(eq(appointments.id, id))
+        .for("update")
+        .limit(1);
 
-  if (!appointment) {
-    return fail("NOT_FOUND", "Agendamento não encontrado");
-  }
+      if (!appointment) {
+        return { kind: "not_found" };
+      }
 
-  try {
-    assertBarberScope(actor, appointment.barberId);
-  } catch (error) {
-    if (forbidden(error)) {
+      try {
+        assertBarberScope(actor, appointment.barberId);
+      } catch (error) {
+        if (forbidden(error)) {
+          return { kind: "forbidden" };
+        }
+
+        throw error;
+      }
+
+      try {
+        assertTransition(appointment.status, to);
+      } catch (error) {
+        if (error instanceof InvalidTransitionError) {
+          return { kind: "invalid", message: error.message };
+        }
+
+        throw error;
+      }
+
+      const now = new Date();
+      const patch: Partial<typeof appointments.$inferInsert> = { status: to };
+
+      if (to === "CONFIRMED") {
+        if (appointment.coveredByPlan && !options.overrideCoverage) {
+          const consumed = await consumeQuota(tx, appointment.id, now);
+
+          if (!consumed.ok) {
+            return { kind: "quota", message: consumed.message };
+          }
+        } else if (appointment.coveredByPlan && options.overrideCoverage) {
+          patch.coveredByPlan = false;
+          patch.subscriptionId = null;
+          patch.planConsumedAt = null;
+        }
+
+        patch.confirmedAt = now;
+      }
+
+      if (to === "CANCELED") {
+        await refundQuota(tx, appointment.id);
+        patch.canceledAt = now;
+        patch.canceledBy = actor.id;
+
+        if (options.reason) {
+          patch.notes = appointment.notes
+            ? `${appointment.notes}\nCancelado: ${options.reason}`
+            : `Cancelado: ${options.reason}`;
+        }
+      }
+
+      const [updated] = await tx
+        .update(appointments)
+        .set(patch)
+        .where(
+          and(
+            eq(appointments.id, appointment.id),
+            eq(appointments.status, appointment.status),
+          ),
+        )
+        .returning({ id: appointments.id, status: appointments.status });
+
+      if (!updated) {
+        return {
+          kind: "invalid",
+          message:
+            "O agendamento mudou enquanto você operava. Recarregue a página.",
+        };
+      }
+
+      return { kind: "ok", id: updated.id, status: updated.status };
+    },
+  );
+
+  switch (outcome.kind) {
+    case "not_found":
+      return fail("NOT_FOUND", "Agendamento não encontrado");
+    case "forbidden":
       return fail("FORBIDDEN", "Você só pode alterar a própria agenda");
-    }
-
-    throw error;
+    case "invalid":
+      return fail("INVALID_TRANSITION", outcome.message);
+    case "quota":
+      return fail("QUOTA_EXHAUSTED", outcome.message);
+    default:
+      return ok({ id: outcome.id, status: outcome.status });
   }
-
-  try {
-    assertTransition(appointment.status, to);
-  } catch (error) {
-    if (error instanceof InvalidTransitionError) {
-      return fail("INVALID_TRANSITION", error.message);
-    }
-
-    throw error;
-  }
-
-  const now = new Date();
-  const patch: Partial<typeof appointments.$inferInsert> = { status: to };
-
-  if (to === "CONFIRMED") {
-    patch.confirmedAt = now;
-  }
-
-  if (to === "CANCELED") {
-    patch.canceledAt = now;
-    patch.canceledBy = actor.id;
-
-    if (options.reason) {
-      patch.notes = appointment.notes
-        ? `${appointment.notes}\nCancelado: ${options.reason}`
-        : `Cancelado: ${options.reason}`;
-    }
-  }
-
-  const [updated] = await db
-    .update(appointments)
-    .set(patch)
-    .where(
-      and(
-        eq(appointments.id, id),
-        eq(appointments.status, appointment.status),
-      ),
-    )
-    .returning({ id: appointments.id, status: appointments.status });
-
-  if (!updated) {
-    return fail(
-      "INVALID_TRANSITION",
-      "O agendamento mudou enquanto você operava. Recarregue a página.",
-    );
-  }
-
-  return ok({ id: updated.id, status: updated.status });
 }
-
 export async function createManualAppointmentForActor(
   actor: SessionUser,
   input: ManualAppointmentInput,
@@ -211,6 +253,11 @@ export async function createManualAppointmentForActor(
   );
   const endsAt = addMinutes(startsAt, service.durationMin);
   const now = new Date();
+  const eligibility = await getPlanEligibility({
+    phoneE164: phone,
+    serviceId: parsed.data.serviceId,
+    now,
+  });
 
   try {
     const created = await db.transaction(async (tx) => {
@@ -265,6 +312,38 @@ export async function createManualAppointmentForActor(
             .limit(1)
         )[0];
 
+      let coveredByPlan = false;
+      let subscriptionId: string | null = null;
+      let planConsumedAt: Date | null = null;
+
+      if (eligibility.covered && eligibility.subscriptionId) {
+        const [subscription] = await tx
+          .select()
+          .from(subscriptions)
+          .where(eq(subscriptions.id, eligibility.subscriptionId))
+          .for("update")
+          .limit(1);
+
+        if (
+          subscription &&
+          subscription.status === "ACTIVE" &&
+          subscription.usedCount + service.planUsageCost <=
+            subscription.quotaTotal
+        ) {
+          await tx
+            .update(subscriptions)
+            .set({
+              usedCount:
+                subscription.usedCount + service.planUsageCost,
+            })
+            .where(eq(subscriptions.id, subscription.id));
+
+          coveredByPlan = true;
+          subscriptionId = subscription.id;
+          planConsumedAt = now;
+        }
+      }
+
       const [appointment] = await tx
         .insert(appointments)
         .values({
@@ -279,6 +358,9 @@ export async function createManualAppointmentForActor(
           confirmedAt: now,
           notes: parsed.data.notes || null,
           planUsageCost: service.planUsageCost,
+          coveredByPlan,
+          subscriptionId,
+          planConsumedAt,
         })
         .returning();
 

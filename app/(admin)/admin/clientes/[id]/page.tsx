@@ -3,9 +3,12 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { StatusBadge } from "@/components/admin/agenda/status-badge";
 import { Badge } from "@/components/ui/badge";
+import { SubscriptionForm } from "@/components/admin/plans/subscription-form";
+import { cancelSubscription, renewSubscription } from "@/lib/actions/plans";
 import { requireOwner } from "@/lib/authz";
 import { formatPhoneBR } from "@/lib/phone";
 import { getClientDetail } from "@/lib/queries/catalog";
+import { getActivePlans } from "@/lib/queries/plans";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = { title: "Cliente" };
@@ -25,10 +28,13 @@ export default async function ClientDetailPage({
 }) {
   await requireOwner();
   const { id } = await params;
-  const [detail, settings] = await Promise.all([
+  const [detail, settings, plans] = await Promise.all([
     getClientDetail(id),
     getSettings(),
+    getActivePlans(),
   ]);
+
+  const today = formatInTimeZone(new Date(), settings.timezone, "yyyy-MM-dd");
 
   if (!detail) {
     notFound();
@@ -93,20 +99,50 @@ export default async function ClientDetailPage({
                     usos
                   </span>
                 </span>
-                <Badge
-                  tone={subscription.status === "ACTIVE" ? "green" : "neutral"}
-                >
-                  {subscription.status === "ACTIVE" ? "Ativo" : "Encerrado"}
-                </Badge>
+                <span className="flex flex-wrap items-center gap-2">
+                  <Badge
+                    tone={subscription.status === "ACTIVE" ? "green" : "neutral"}
+                  >
+                    {subscription.status === "ACTIVE" ? "Ativo" : "Encerrado"}
+                  </Badge>
+                  {subscription.status === "ACTIVE" ? (
+                    <>
+                      <form action={renewSubscription}>
+                        <input type="hidden" name="id" value={subscription.id} />
+                        <button
+                          type="submit"
+                          className="rounded-lg bg-navy-900 px-3 py-2 text-xs font-semibold text-gold-500"
+                        >
+                          Renovar
+                        </button>
+                      </form>
+                      <form action={cancelSubscription}>
+                        <input type="hidden" name="id" value={subscription.id} />
+                        <button
+                          type="submit"
+                          className="rounded-lg bg-danger/10 px-3 py-2 text-xs font-semibold text-danger"
+                        >
+                          Cancelar
+                        </button>
+                      </form>
+                    </>
+                  ) : null}
+                </span>
               </li>
             ))}
           </ul>
         )}
-        {activeSubscriptions.length > 0 ? (
+        {activeSubscriptions.length === 0 ? (
+          <SubscriptionForm
+            clientId={detail.client.id}
+            plans={plans}
+            defaultDate={today}
+          />
+        ) : (
           <p className="mt-2 text-xs text-navy-900/45">
             Assinaturas são pagas fora do sistema e controladas pelo dono.
           </p>
-        ) : null}
+        )}
       </section>
 
       <section className="rounded-2xl border border-navy-900/10 bg-white p-4">
