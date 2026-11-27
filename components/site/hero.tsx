@@ -60,7 +60,7 @@ export function Hero({
         </div>
 
         <h1 className="mt-8 text-balance font-display text-4xl leading-[1.05] text-gold-500 sm:text-5xl lg:text-6xl">
-          💈Mais que um corte, sua identidade!
+          Mais que um corte, sua identidade!
         </h1>
 
         <p className="mt-8 text-balance font-display text-4xl leading-[1.05] text-gold-500 sm:text-5xl lg:text-6xl">
