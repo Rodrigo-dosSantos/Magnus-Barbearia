@@ -18,7 +18,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ??
-      "https://magnus-barbearia.vercel.app",
+      "https://magnus-barbearia-rs.vercel.app",
   ),
   title: {
     default: "Magnus Barbearia",

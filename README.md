@@ -104,7 +104,7 @@ entre execuções não trava horários vencidos.
 1. Crie um projeto no Neon e copie a connection string (pooled).
 2. Na Vercel, importe o repositório e configure:
    `DATABASE_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST=true`,
-   `NEXT_PUBLIC_SITE_URL=https://magnus-barbearia.vercel.app`,
+   `NEXT_PUBLIC_SITE_URL=https://magnus-barbearia-rs.vercel.app`,
    `CRON_SECRET`. `OWNER_*` só é necessário na hora do seed.
 3. Rode as migrações apontando para o banco de produção:
    `DATABASE_URL="..." npm run db:migrate`.
@@ -114,6 +114,10 @@ entre execuções não trava horários vencidos.
    uma reserva pública e a confirmação no painel.
 6. Para domínio próprio, aponte o DNS na Vercel e atualize
    `NEXT_PUBLIC_SITE_URL`.
+7. O deploy de produção fica em `magnus-barbearia-kappa.vercel.app`. O alias
+   curto `magnus-barbearia-rs.vercel.app` precisa ser reapontado após cada
+   deploy:
+   `npx vercel alias set https://magnus-barbearia-kappa.vercel.app magnus-barbearia-rs.vercel.app`.
 
 ## Operação
 

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const base =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://magnus-barbearia.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://magnus-barbearia-rs.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

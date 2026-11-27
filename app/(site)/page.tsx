@@ -16,7 +16,7 @@ import { serializeJsonLd } from "@/lib/json-ld";
 export const dynamic = "force-dynamic";
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://magnus-barbearia.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://magnus-barbearia-rs.vercel.app";
 
 export const metadata: Metadata = {
   title: "Magnus Barbearia — agendamento em Caxias do Sul",
