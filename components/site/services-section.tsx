@@ -52,10 +52,6 @@ export function ServicesSection({ services }: { services: PublicService[] }) {
                   aria-hidden="true"
                   className="h-px flex-1 bg-gold-500/30"
                 />
-                <span className="text-xs font-semibold uppercase tracking-wide text-navy-900/70">
-                  {group.items.length}{" "}
-                  {group.items.length === 1 ? "serviço" : "serviços"}
-                </span>
               </div>
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
