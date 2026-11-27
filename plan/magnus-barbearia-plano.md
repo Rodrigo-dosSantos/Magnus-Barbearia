@@ -99,7 +99,7 @@ Regra de convivência: nada em `components/` fala com o banco; páginas server c
 
 ---
 
-## Tarefa 1 — Fundação, tema e componentes base
+### Task 1: Fundação, tema e componentes base
 
 **Fase:** 1. **Entrega:** app Next sobe com tema exato, componentes primitivos e shells das três áreas.
 
@@ -136,7 +136,7 @@ it('branco sobre verde reprova — proibido na UI', () => {
 
 ---
 
-## Tarefa 2 — Banco, schema e integridade de agenda
+### Task 2: Banco, schema e integridade de agenda
 
 **Fase:** 1. **Entrega:** schema completo aplicado e constraint que impede sobreposição.
 
@@ -200,7 +200,7 @@ EXCLUDE USING gist (
 
 ---
 
-## Tarefa 3 — Autenticação, papéis e rate limit
+### Task 3: Autenticação, papéis e rate limit
 
 **Fase:** 1. **Entrega:** login e-mail/senha, sessão, guardas por papel e criação do dono.
 
@@ -228,7 +228,7 @@ EXCLUDE USING gist (
 
 ---
 
-## Tarefa 4 — Configuração, funcionamento e onboarding
+### Task 4: Configuração, funcionamento e onboarding
 
 **Fase:** 1. **Entrega:** dono configura funcionamento e regras; sistema sabe se está pronto para reservar.
 
@@ -256,7 +256,7 @@ EXCLUDE USING gist (
 
 ---
 
-## Tarefa 5 — Motor de horários e telefone (domínio puro)
+### Task 5: Motor de horários e telefone (domínio puro)
 
 **Fase:** 1. **Entrega:** disponibilidade calculável e testada sem banco.
 
@@ -284,7 +284,7 @@ EXCLUDE USING gist (
 
 ---
 
-## Tarefa 6 — Reserva pública e escrita transacional
+### Task 6: Reserva pública e escrita transacional
 
 **Fase:** 2. **Entrega:** wizard cria reserva pendente com proteção contra corrida e abuso.
 
@@ -314,7 +314,7 @@ EXCLUDE USING gist (
 
 ---
 
-## Tarefa 7 — WhatsApp e página de confirmação
+### Task 7: WhatsApp e página de confirmação
 
 **Fase:** 2. **Entrega:** cliente cai na conversa do barbeiro com a mensagem completa.
 
@@ -352,7 +352,7 @@ Aguardo sua confirmação.
 
 ---
 
-## Tarefa 8 — Painel e agenda operacional
+### Task 8: Painel e agenda operacional
 
 **Fase:** 3. **Entrega:** barbeiro opera o dia; dono vê todos; pendentes no topo.
 
@@ -379,7 +379,7 @@ Aguardo sua confirmação.
 
 ---
 
-## Tarefa 9 — Cadastros: serviços, barbeiros e clientes
+### Task 9: Cadastros: serviços, barbeiros e clientes
 
 **Fase:** 3. **Entrega:** dono mantém catálogo e equipe; clientes com histórico.
 
@@ -405,7 +405,7 @@ Aguardo sua confirmação.
 
 ---
 
-## Tarefa 10 — Planos, assinaturas e cotas
+### Task 10: Planos, assinaturas e cotas
 
 **Fase:** 4. **Entrega:** mensalista reconhecido, cota controlada, sem estouro.
 
@@ -435,7 +435,7 @@ Aguardo sua confirmação.
 
 ---
 
-## Tarefa 11 — Landing, SEO e acessibilidade
+### Task 11: Landing, SEO e acessibilidade
 
 **Fase:** 5. **Entrega:** página que vende no nível do logo, sem dado inventado.
 
@@ -461,7 +461,7 @@ Aguardo sua confirmação.
 
 ---
 
-## Tarefa 12 — Expiração agendada, E2E, CI e deploy
+### Task 12: Expiração agendada, E2E, CI e deploy
 
 **Fase:** 6. **Entrega:** produção com rede de segurança.
 

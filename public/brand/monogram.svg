@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Monograma Magnus Barbearia">
+  <path d="M14 17l6 5 5-9 7 8 7-8 5 9 6-5-2 9H16l-2-9z" fill="currentColor"/>
+  <path d="M17 46V28l9 11 6-8 6 8 9-11v18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 51h30" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+</svg>

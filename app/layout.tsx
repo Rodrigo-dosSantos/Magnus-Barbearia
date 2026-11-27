@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { Cinzel, Inter } from "next/font/google";
+import "./globals.css";
+
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  variable: "--font-cinzel",
+  weight: ["400", "600", "700"],
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "Magnus Barbearia",
+    template: "%s | Magnus Barbearia",
+  },
+  description:
+    "Agende seu horário na Magnus Barbearia, em Caxias do Sul. Corte, barba e planos mensais.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="pt-BR" className={`${cinzel.variable} ${inter.variable}`}>
+      <body className="bg-cream font-sans text-navy-900 antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}
