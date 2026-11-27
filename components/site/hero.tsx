@@ -68,8 +68,8 @@ export function Hero({
         </h2>
 
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-gold-100/75">
-          Corte, barba e plano mensal na Magnus. Escolha o horário no site e
-          confirme a conversa com o barbeiro no WhatsApp.
+          Corte, barba e plano mensal na Magnus.
+          Escolha o seu horário.
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
