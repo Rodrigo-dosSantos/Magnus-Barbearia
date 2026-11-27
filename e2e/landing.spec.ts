@@ -9,8 +9,11 @@ test("landing apresenta a barbearia e passa no axe", async ({ page }) => {
     page.getByRole("heading", { level: 1, name: /cadeira reservada/i }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Agendar", exact: true }),
+    page.getByRole("link", { name: "Agendar horário" }),
   ).toBeVisible();
+  await expect(
+    page.locator("header").getByRole("link", { name: "Agendar", exact: true }),
+  ).toHaveCount(0);
   await expect(
     page.getByRole("heading", { name: "Onde estamos" }),
   ).toBeVisible();

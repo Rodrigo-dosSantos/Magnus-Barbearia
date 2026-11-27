@@ -42,13 +42,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/agendar"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-green-gradient px-5 text-sm font-semibold text-navy-900 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
-          >
-            Agendar
-          </Link>
-
           <details className="relative md:hidden">
             <summary className="flex h-11 cursor-pointer list-none items-center rounded-full border border-navy-900/15 px-4 text-sm font-semibold text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 [&::-webkit-details-marker]:hidden">
               Menu
