@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { LoginForm } from "./login-form";
 
 export const metadata = { title: "Entrar" };
 
@@ -10,8 +11,9 @@ export default function LoginPage() {
       </p>
       <h1 className="mt-3 font-display text-3xl text-navy-900">Área da equipe</h1>
       <p className="mt-2 text-sm text-navy-900/60">
-        O acesso ao painel será habilitado na configuração de autenticação.
+        Entre com o e-mail e a senha cadastrados pelo dono.
       </p>
+      <LoginForm />
     </Card>
   );
 }

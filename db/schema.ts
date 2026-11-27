@@ -242,3 +242,11 @@ export const rateLimits = pgTable("rate_limits", {
   windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
   count: integer("count").notNull().default(0),
 });
+
+export type Role = (typeof roleEnum.enumValues)[number];
+export type AppointmentStatus =
+  (typeof appointmentStatusEnum.enumValues)[number];
+export type BookingSource = (typeof bookingSourceEnum.enumValues)[number];
+export type ServiceKind = (typeof serviceKindEnum.enumValues)[number];
+export type SubscriptionStatus =
+  (typeof subscriptionStatusEnum.enumValues)[number];
