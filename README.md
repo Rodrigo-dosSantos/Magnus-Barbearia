@@ -114,10 +114,10 @@ entre execuções não trava horários vencidos.
    uma reserva pública e a confirmação no painel.
 6. Para domínio próprio, aponte o DNS na Vercel e atualize
    `NEXT_PUBLIC_SITE_URL`.
-7. O deploy de produção fica em `magnus-barbearia-kappa.vercel.app`. O alias
-   curto `magnus-barbearia-rs.vercel.app` precisa ser reapontado após cada
-   deploy:
-   `npx vercel alias set https://magnus-barbearia-kappa.vercel.app magnus-barbearia-rs.vercel.app`.
+7. O projeto tem dois domínios de produção: `magnus-barbearia-rs.vercel.app`
+   (canônico, configurado em `NEXT_PUBLIC_SITE_URL`) e
+   `magnus-barbearia-kappa.vercel.app` (gerado pela Vercel). Novos deploys de
+   produção atualizam os dois automaticamente.
 
 ## Operação
 
