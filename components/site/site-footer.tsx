@@ -40,9 +40,6 @@ export function SiteFooter({ settings }: { settings: Settings }) {
             className="flex flex-col gap-2 text-sm"
             aria-label="Links do rodapé"
           >
-            <Link href="/agendar" className="hover:text-gold-500">
-              Agendar horário
-            </Link>
             <a
               href={settings.instagramUrl}
               target="_blank"
