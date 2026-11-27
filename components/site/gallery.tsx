@@ -3,10 +3,6 @@ import { SectionHeading } from "./section-heading";
 
 const photos = [
   {
-    src: "/images/interior.jpg",
-    alt: "Cadeiras de couro, espelhos e tijolo aparente em uma barbearia",
-  },
-  {
     src: "/images/corte.jpg",
     alt: "Barbeiro finalizando a barba de um cliente com tesoura",
   },
@@ -36,23 +32,19 @@ export function Gallery({ instagramUrl }: { instagramUrl: string }) {
           </a>
         </div>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-3">
-          {photos.map((photo, index) => (
+        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+          {photos.map((photo) => (
             <figure
               key={photo.src}
-              className={`relative overflow-hidden rounded-2xl border border-gold-500/25 ${
-                index === 0 ? "sm:row-span-2" : ""
-              }`}
+              className="relative overflow-hidden rounded-2xl border border-gold-500/25"
             >
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 width={1400}
                 height={933}
-                sizes="(min-width: 640px) 33vw, 100vw"
-                className={`w-full object-cover ${
-                  index === 0 ? "h-64 sm:h-full" : "h-56"
-                }`}
+                sizes="(min-width: 640px) 50vw, 100vw"
+                className="h-56 w-full object-cover"
               />
             </figure>
           ))}

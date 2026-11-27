@@ -89,26 +89,16 @@ export function Hero({
             aria-hidden="true"
             className="absolute -inset-3 rounded-t-[10rem] border border-gold-500/25"
           />
-          <div className="relative overflow-hidden rounded-t-[9rem] border border-gold-500/50">
+          <div className="relative overflow-hidden rounded-t-[9rem] border border-gold-500/50 bg-black">
             <Image
-              src="/images/interior.jpg"
-              alt="Interior de barbearia com cadeiras de couro, espelhos e iluminação quente"
-              width={1400}
-              height={930}
+              src="/images/logo.png"
+              alt="Logo da Magnus Barbearia: águia coroada em dourado"
+              width={1024}
+              height={1536}
               priority
               sizes="(min-width: 1024px) 420px, 90vw"
-              className="h-[380px] w-full object-cover sm:h-[520px]"
+              className="h-[380px] w-full object-contain sm:h-[520px]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-900/85 via-navy-900/10 to-transparent" />
-            <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
-              <div>
-                <p className="font-display text-2xl text-gold-500">Magnus</p>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-gold-100/75">
-                  Barbearia
-                </p>
-              </div>
-              <PoleStripe className="h-10 w-2 rounded-full" />
-            </div>
           </div>
         </div>
       </div>
