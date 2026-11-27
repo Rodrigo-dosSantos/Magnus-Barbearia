@@ -114,10 +114,9 @@ entre execuções não trava horários vencidos.
    uma reserva pública e a confirmação no painel.
 6. Para domínio próprio, aponte o DNS na Vercel e atualize
    `NEXT_PUBLIC_SITE_URL`.
-7. O projeto tem dois domínios de produção: `magnus-barbearia-rs.vercel.app`
-   (canônico, configurado em `NEXT_PUBLIC_SITE_URL`) e
-   `magnus-barbearia-kappa.vercel.app` (gerado pela Vercel). Novos deploys de
-   produção atualizam os dois automaticamente.
+7. O domínio público do projeto é `magnus-barbearia-rs.vercel.app`,
+   configurado em `NEXT_PUBLIC_SITE_URL`. Novos deploys de produção atualizam
+   esse domínio automaticamente.
 
 ## Operação
 

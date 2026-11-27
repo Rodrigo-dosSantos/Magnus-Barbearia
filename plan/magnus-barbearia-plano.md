@@ -2,7 +2,7 @@
 
 > **Para agentes:** sub-skill obrigatória: `executing-plans` (execução nativa escolhida em 27/11/2026). Passos em checkbox para rastreio.
 
-**Objetivo:** entregar o sistema de agendamento real da Magnus em `magnus-barbearia.vercel.app`, com reserva pública, entrega no WhatsApp e admin multi-barbeiro.
+**Objetivo:** entregar o sistema de agendamento real da Magnus em `magnus-barbearia-rs.vercel.app`, com reserva pública, entrega no WhatsApp e admin multi-barbeiro.
 
 **Arquitetura:** monólito Next.js 15 (App Router) com Postgres/Neon, domínio de agenda em funções puras testadas, escrita de reserva transacional e constraint de exclusão no banco como garantia final contra dupla reserva.
 
@@ -478,7 +478,7 @@ Aguardo sua confirmação.
 - [ ] **12.3** Playwright: fluxo público completo (serviço → barbeiro → data → hora → nome/telefone → confirmação → URL do WhatsApp com texto esperado) e fluxo admin (login → confirmar pendente → aparece na agenda → cancelar). Rodar contra banco de teste semeado.
 - [ ] **12.4** CI: serviço `postgres:16`, migrações, typecheck, lint, `test:unit`, `test:db`, build e Playwright; cache do pnpm.
 - [ ] **12.5** Criar projeto Neon, aplicar migrações no banco de produção, rodar seed do dono e configurar envs na Vercel (`DATABASE_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST=true`, `OWNER_*` apenas no seed, `CRON_SECRET`, `NEXT_PUBLIC_SITE_URL`).
-- [ ] **12.6** Deploy em `magnus-barbearia.vercel.app`; smoke test: login do dono, cadastro de um serviço real, reserva pública e confirmação.
+- [ ] **12.6** Deploy em `magnus-barbearia-rs.vercel.app`; smoke test: login do dono, cadastro de um serviço real, reserva pública e confirmação.
 - [ ] **12.7** README/runbook: como rodar local, migrar, semear, redefinir senha, restaurar backup lógico semanal e trocar fotos/domínio. Commitar: `chore: deploy, cron and e2e`.
 
 **Pronto quando:** produção no ar, cron protegido, E2E verde e runbook escrito.
