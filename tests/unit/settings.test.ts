@@ -52,6 +52,15 @@ describe("validação de configurações", () => {
     ).toBe(false);
   });
 
+  it("rejeita URL de Instagram não http(s)", () => {
+    expect(
+      settingsInputSchema.safeParse({
+        ...validSettings,
+        instagramUrl: "javascript:alert(1)",
+      }).success,
+    ).toBe(false);
+  });
+
   it("rejeita WhatsApp inválido", () => {
     expect(
       settingsInputSchema.safeParse({

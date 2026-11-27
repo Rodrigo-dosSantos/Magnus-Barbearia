@@ -20,6 +20,7 @@ export function AppointmentActions({
   status: AppointmentStatus;
 }) {
   const [error, setError] = useState<string | null>(null);
+  const [quotaBlocked, setQuotaBlocked] = useState(false);
   const [pending, startTransition] = useTransition();
 
   function run(
@@ -28,9 +29,13 @@ export function AppointmentActions({
     >,
   ): void {
     setError(null);
+    setQuotaBlocked(false);
     startTransition(async () => {
       const result = await action();
       if (!result.ok) {
+        if (result.code === "QUOTA_EXHAUSTED") {
+          setQuotaBlocked(true);
+        }
         setError(result.message);
       }
     });
@@ -98,6 +103,24 @@ export function AppointmentActions({
         <p role="alert" className="text-xs font-medium text-danger">
           {error}
         </p>
+      ) : null}
+
+      {quotaBlocked ? (
+        <div className="space-y-1">
+          <button
+            type="button"
+            disabled={pending}
+            onClick={() =>
+              run(() => confirmAppointment(id, { overrideCoverage: true }))
+            }
+            className={`${buttonClass} bg-navy-900 text-gold-500`}
+          >
+            Confirmar como avulso
+          </button>
+          <p className="text-[11px] leading-relaxed text-navy-900/60">
+            O atendimento será confirmado sem consumir a cota do plano.
+          </p>
+        </div>
       ) : null}
     </div>
   );

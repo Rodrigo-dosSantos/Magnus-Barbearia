@@ -1,6 +1,10 @@
 "use server";
 
-import { createSubscription } from "@/lib/actions/plans";
+import {
+  cancelSubscription,
+  createSubscription,
+  renewSubscription,
+} from "@/lib/actions/plans";
 
 export type SubscriptionFormState = {
   error?: string;
@@ -22,4 +26,16 @@ export async function subscriptionFormAction(
   }
 
   return { success: "Assinatura ativada." };
+}
+
+export async function renewSubscriptionFormAction(
+  formData: FormData,
+): Promise<void> {
+  await renewSubscription(formData);
+}
+
+export async function cancelSubscriptionFormAction(
+  formData: FormData,
+): Promise<void> {
+  await cancelSubscription(formData);
 }

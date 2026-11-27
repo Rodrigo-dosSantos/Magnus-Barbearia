@@ -10,7 +10,9 @@ import {
 } from "@/lib/appointments/service";
 import { requireUser } from "@/lib/authz";
 import type { AppointmentStatus } from "@/db/schema";
-import type { ActionResult } from "@/lib/action-result";
+import { fail, type ActionResult } from "@/lib/action-result";
+import { idSchema } from "@/lib/validation/id";
+import { z } from "zod";
 import type {
   ManualAppointmentInput,
   TimeBlockInput,
@@ -25,9 +27,16 @@ function revalidateAgenda(): void {
 
 export async function confirmAppointment(
   id: string,
+  options: { overrideCoverage?: boolean } = {},
 ): Promise<ActionResult<{ id: string; status: AppointmentStatus }>> {
+  if (!idSchema.safeParse(id).success) {
+    return fail("VALIDATION", "Agendamento inválido");
+  }
+
   const actor = await requireUser();
-  const result = await transitionAppointment(actor, id, "CONFIRMED");
+  const result = await transitionAppointment(actor, id, "CONFIRMED", {
+    overrideCoverage: options.overrideCoverage,
+  });
 
   if (result.ok) {
     revalidateAgenda();
@@ -40,6 +49,14 @@ export async function cancelAppointment(
   id: string,
   reason?: string,
 ): Promise<ActionResult<{ id: string; status: AppointmentStatus }>> {
+  if (!idSchema.safeParse(id).success) {
+    return fail("VALIDATION", "Agendamento inválido");
+  }
+
+  if (reason !== undefined && z.string().max(500).safeParse(reason).success === false) {
+    return fail("VALIDATION", "Motivo muito longo");
+  }
+
   const actor = await requireUser();
   const result = await transitionAppointment(actor, id, "CANCELED", {
     reason,
@@ -55,6 +72,10 @@ export async function cancelAppointment(
 export async function completeAppointment(
   id: string,
 ): Promise<ActionResult<{ id: string; status: AppointmentStatus }>> {
+  if (!idSchema.safeParse(id).success) {
+    return fail("VALIDATION", "Agendamento inválido");
+  }
+
   const actor = await requireUser();
   const result = await transitionAppointment(actor, id, "COMPLETED");
 
@@ -68,6 +89,10 @@ export async function completeAppointment(
 export async function markNoShow(
   id: string,
 ): Promise<ActionResult<{ id: string; status: AppointmentStatus }>> {
+  if (!idSchema.safeParse(id).success) {
+    return fail("VALIDATION", "Agendamento inválido");
+  }
+
   const actor = await requireUser();
   const result = await transitionAppointment(actor, id, "NO_SHOW");
 

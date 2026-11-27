@@ -8,7 +8,7 @@ const [emailArg, password] = process.argv.slice(2);
 const email = (emailArg ?? "").trim().toLowerCase();
 
 if (!email || !password) {
-  console.error("Uso: npm run tsx scripts/reset-password.ts <email> <nova-senha>");
+  console.error("Uso: npx tsx scripts/reset-password.ts <email> <nova-senha>");
   process.exit(1);
 }
 

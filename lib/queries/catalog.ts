@@ -1,4 +1,5 @@
 import { asc, desc, eq, ilike, or } from "drizzle-orm";
+import { z } from "zod";
 import { db } from "@/db";
 import {
   appointments,
@@ -98,6 +99,10 @@ export type ClientDetail = {
 };
 
 export async function getClientDetail(id: string): Promise<ClientDetail | null> {
+  if (!z.string().uuid().safeParse(id).success) {
+    return null;
+  }
+
   const [client] = await db
     .select()
     .from(clients)

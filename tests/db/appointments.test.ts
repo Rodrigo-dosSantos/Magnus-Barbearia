@@ -7,6 +7,7 @@ import {
   createTimeBlockForActor,
   transitionAppointment,
 } from "@/lib/appointments/service";
+import { getAppointmentsList } from "@/lib/queries/agenda";
 import { getAvailabilityForDate } from "@/lib/queries/availability";
 import { resetDb, seedBarberAndService, sql } from "./helpers";
 
@@ -128,6 +129,55 @@ describe("transições operacionais", () => {
 
     const result = await transitionAppointment(owner, id, "COMPLETED");
     expect(result).toMatchObject({ ok: false, code: "INVALID_TRANSITION" });
+  });
+
+  it("expira um pendente vencido antes de confirmar", async () => {
+    const { owner, first } = await seedActors();
+    const id = await insertAppointment({
+      barberId: first.barberId,
+      clientId: first.clientId,
+      serviceId: first.serviceId,
+      startsAt: at(date, "10:00"),
+      status: "PENDING",
+    });
+    await sql`
+      UPDATE appointments
+      SET expires_at = ${new Date(Date.now() - 60_000).toISOString()}
+      WHERE id = ${id}
+    `;
+
+    const result = await transitionAppointment(owner, id, "CONFIRMED");
+    expect(result).toMatchObject({ ok: false, code: "EXPIRED" });
+
+    const [row] = await sql`
+      SELECT status FROM appointments WHERE id = ${id}
+    `;
+    expect(row.status).toBe("EXPIRED");
+  });
+
+  it("não lista pendente vencido no histórico", async () => {
+    const { first } = await seedActors();
+    const id = await insertAppointment({
+      barberId: first.barberId,
+      clientId: first.clientId,
+      serviceId: first.serviceId,
+      startsAt: at(date, "10:00"),
+      status: "PENDING",
+    });
+    await sql`
+      UPDATE appointments
+      SET expires_at = ${new Date(Date.now() - 60_000).toISOString()}
+      WHERE id = ${id}
+    `;
+
+    const list = await getAppointmentsList({ status: "ALL" });
+    expect(list.some((appointment) => appointment.id === id)).toBe(false);
+  });
+
+  it("recusa id inválido antes de consultar o banco", async () => {
+    const { owner } = await seedActors();
+    const result = await transitionAppointment(owner, "nao-e-uuid", "CONFIRMED");
+    expect(result).toMatchObject({ ok: false, code: "VALIDATION" });
   });
 
   it("barbeiro não altera agendamento de outro barbeiro", async () => {

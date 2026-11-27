@@ -30,7 +30,11 @@ export function assertBarberScope(
     return;
   }
 
-  if (user.role !== "BARBER" || user.barberId !== barberId) {
+  if (
+    user.role !== "BARBER" ||
+    !user.barberId ||
+    user.barberId !== barberId
+  ) {
     throw new ForbiddenError("Você só pode acessar a própria agenda");
   }
 }

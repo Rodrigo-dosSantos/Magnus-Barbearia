@@ -1,6 +1,6 @@
 import { PlanForm, type PlanFormValue } from "@/components/admin/plans/plan-form";
 import { Badge } from "@/components/ui/badge";
-import { togglePlan } from "@/lib/actions/plans";
+import { togglePlanFormAction } from "./actions";
 import { requireOwner } from "@/lib/authz";
 import { getAllServices } from "@/lib/queries/catalog";
 import { getPlansWithServices } from "@/lib/queries/plans";
@@ -93,7 +93,7 @@ export default async function PlansPage() {
                     </p>
                   </div>
 
-                  <form action={togglePlan}>
+                  <form action={togglePlanFormAction}>
                     <input type="hidden" name="id" value={plan.id} />
                     <input
                       type="hidden"

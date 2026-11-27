@@ -9,6 +9,7 @@ import {
 } from "@/lib/catalog/service";
 import type { SessionUser } from "@/lib/authz-guards";
 import { verifyPassword } from "@/lib/password";
+import { getClientDetail } from "@/lib/queries/catalog";
 import { resetDb, seedBarberAndService, sql } from "./helpers";
 
 const owner: SessionUser = {
@@ -142,6 +143,10 @@ describe("barbeiros", () => {
 
   it("desativa sem excluir e mantém agendamentos", async () => {
     const { barberId, serviceId, clientId } = await seedBarberAndService();
+    await sql`
+      INSERT INTO users (name, email, password_hash, role, barber_id)
+      VALUES ('Barbeiro', 'desativado@magnus.local', 'x', 'BARBER', ${barberId})
+    `;
     const startsAt = new Date(Date.now() + 86_400_000);
 
     await sql`
@@ -158,8 +163,12 @@ describe("barbeiros", () => {
     expect(result.ok).toBe(true);
 
     const [barber] = await sql`SELECT active FROM barbers WHERE id = ${barberId}`;
+    const [user] = await sql`
+      SELECT active FROM users WHERE barber_id = ${barberId}
+    `;
     const [{ count }] = await sql`SELECT count(*)::int AS count FROM appointments`;
     expect(barber.active).toBe(false);
+    expect(user.active).toBe(false);
     expect(count).toBe(1);
   });
 
@@ -185,6 +194,10 @@ describe("barbeiros", () => {
     await expect(
       verifyPassword("nova-senha-temp", user.password_hash),
     ).resolves.toBe(true);
+  });
+
+  it("não consulta cliente com id inválido", async () => {
+    expect(await getClientDetail("nao-e-uuid")).toBeNull();
   });
 
   it("barbeiro não pode cadastrar outro barbeiro", async () => {

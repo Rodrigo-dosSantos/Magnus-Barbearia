@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { randomBytes } from "node:crypto";
-import type { ActionResult } from "@/lib/action-result";
+import { fail, type ActionResult } from "@/lib/action-result";
 import {
   createBarberAsActor,
   resetBarberPasswordAsActor,
@@ -12,6 +12,7 @@ import {
   upsertServiceAsActor,
 } from "@/lib/catalog/service";
 import { requireOwner } from "@/lib/authz";
+import { idSchema } from "@/lib/validation/id";
 import type {
   BarberCreateInput,
   BarberUpdateInput,
@@ -40,17 +41,24 @@ export async function saveService(
   return result;
 }
 
-export async function toggleService(formData: FormData): Promise<void> {
-  const actor = await requireOwner();
-  const id = String(formData.get("id") ?? "");
-  const active = String(formData.get("active") ?? "") === "true";
-  const result = await setServiceActiveAsActor(actor, id, active);
+export async function toggleService(
+  formData: FormData,
+): Promise<ActionResult<{ id: string; active: boolean }>> {
+  const parsed = idSchema.safeParse(String(formData.get("id") ?? ""));
 
-  if (!result.ok) {
-    throw new Error(result.message);
+  if (!parsed.success) {
+    return fail("VALIDATION", "Serviço inválido");
   }
 
-  revalidateCatalog();
+  const active = String(formData.get("active") ?? "") === "true";
+  const actor = await requireOwner();
+  const result = await setServiceActiveAsActor(actor, parsed.data, active);
+
+  if (result.ok) {
+    revalidateCatalog();
+  }
+
+  return result;
 }
 
 export async function saveBarber(
@@ -79,22 +87,33 @@ export async function updateBarber(
   return result;
 }
 
-export async function toggleBarber(formData: FormData): Promise<void> {
-  const actor = await requireOwner();
-  const id = String(formData.get("id") ?? "");
-  const active = String(formData.get("active") ?? "") === "true";
-  const result = await setBarberActiveAsActor(actor, id, active);
+export async function toggleBarber(
+  formData: FormData,
+): Promise<ActionResult<{ id: string; active: boolean }>> {
+  const parsed = idSchema.safeParse(String(formData.get("id") ?? ""));
 
-  if (!result.ok) {
-    throw new Error(result.message);
+  if (!parsed.success) {
+    return fail("VALIDATION", "Barbeiro inválido");
   }
 
-  revalidateCatalog();
+  const active = String(formData.get("active") ?? "") === "true";
+  const actor = await requireOwner();
+  const result = await setBarberActiveAsActor(actor, parsed.data, active);
+
+  if (result.ok) {
+    revalidateCatalog();
+  }
+
+  return result;
 }
 
 export async function resetBarberPassword(
   barberId: string,
 ): Promise<ActionResult<{ tempPassword: string }>> {
+  if (!idSchema.safeParse(barberId).success) {
+    return fail("VALIDATION", "Barbeiro inválido");
+  }
+
   const actor = await requireOwner();
   const tempPassword = randomBytes(9).toString("base64url");
   const result = await resetBarberPasswordAsActor(

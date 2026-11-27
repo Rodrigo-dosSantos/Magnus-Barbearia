@@ -1,6 +1,6 @@
 "use server";
 
-import { savePlan } from "@/lib/actions/plans";
+import { savePlan, togglePlan } from "@/lib/actions/plans";
 
 export type PlanFormState = {
   error?: string;
@@ -34,4 +34,10 @@ export async function planFormAction(
   }
 
   return { success: id ? "Plano atualizado." : "Plano criado." };
+}
+
+export async function togglePlanFormAction(
+  formData: FormData,
+): Promise<void> {
+  await togglePlan(formData);
 }

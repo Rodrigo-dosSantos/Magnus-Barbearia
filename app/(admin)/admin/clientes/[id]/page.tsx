@@ -4,7 +4,10 @@ import Link from "next/link";
 import { StatusBadge } from "@/components/admin/agenda/status-badge";
 import { Badge } from "@/components/ui/badge";
 import { SubscriptionForm } from "@/components/admin/plans/subscription-form";
-import { cancelSubscription, renewSubscription } from "@/lib/actions/plans";
+import {
+  cancelSubscriptionFormAction,
+  renewSubscriptionFormAction,
+} from "./actions";
 import { requireOwner } from "@/lib/authz";
 import { formatPhoneBR } from "@/lib/phone";
 import { getClientDetail } from "@/lib/queries/catalog";
@@ -107,7 +110,7 @@ export default async function ClientDetailPage({
                   </Badge>
                   {subscription.status === "ACTIVE" ? (
                     <>
-                      <form action={renewSubscription}>
+                      <form action={renewSubscriptionFormAction}>
                         <input type="hidden" name="id" value={subscription.id} />
                         <button
                           type="submit"
@@ -116,7 +119,7 @@ export default async function ClientDetailPage({
                           Renovar
                         </button>
                       </form>
-                      <form action={cancelSubscription}>
+                      <form action={cancelSubscriptionFormAction}>
                         <input type="hidden" name="id" value={subscription.id} />
                         <button
                           type="submit"

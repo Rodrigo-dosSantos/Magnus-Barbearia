@@ -10,11 +10,11 @@ import {
   timeBlocks,
 } from "@/db/schema";
 import { fail, ok, type ActionResult } from "@/lib/action-result";
+import { expireStalePending } from "@/lib/booking/expire";
 import { getAvailableSlots } from "@/lib/scheduling/slots";
 import type { Slot } from "@/lib/scheduling/types";
 import { getSettings } from "@/lib/settings";
-
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+import { availabilityRequestSchema } from "@/lib/validation/booking";
 
 export type AvailabilityRequest = {
   barberId: string;
@@ -25,12 +25,22 @@ export type AvailabilityRequest = {
 export async function getAvailabilityForDate(
   input: AvailabilityRequest,
 ): Promise<ActionResult<Slot[]>> {
-  if (!DATE_PATTERN.test(input.date)) {
-    return fail("VALIDATION", "Data inválida");
+  const parsed = availabilityRequestSchema.safeParse(input);
+
+  if (!parsed.success) {
+    return fail(
+      "VALIDATION",
+      parsed.error.issues[0]?.message ?? "Consulta inválida",
+    );
   }
 
   const now = new Date();
   const settings = await getSettings();
+
+  // Varredura oportunista: pendentes vencidos não podem bloquear a agenda.
+  await db.transaction((tx) =>
+    expireStalePending(tx, input.barberId, now),
+  );
 
   const [service] = await db
     .select()

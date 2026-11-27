@@ -37,7 +37,9 @@ npm run dev
 Abra `http://localhost:3000`. O seed cria o dono, o barbeiro Gabriel, as
 configurações e o funcionamento padrão (terça a sábado, 09:00–12:00 e
 13:00–19:00). Nenhum serviço é criado: cadastre o primeiro em `/admin/servicos`
-para liberar o agendamento público.
+para liberar o agendamento público. Rodar o seed de novo atualiza apenas os
+dados públicos — a senha do dono existente é preservada; use
+`scripts/reset-password.ts` para trocá-la.
 
 Credenciais do seed local (definidas em `.env`):
 
@@ -115,8 +117,8 @@ entre execuções não trava horários vencidos.
 
 ## Operação
 
-- **Esqueceu a senha:** use `scripts/reset-password.ts`; o próximo login obriga
-  a troca.
+- **Esqueceu a senha:** use `npx tsx scripts/reset-password.ts <email> <nova-senha>`;
+  o próximo login obriga a troca. Reexecutar `db:seed` não redefine a senha.
 - **Backup:** o Neon mantém janela de restauração; para um dump lógico semanal,
   rode `pg_dump "$DATABASE_URL" --format=custom --file=magnus-$(date +%F).dump`
   e guarde o arquivo fora do repositório.

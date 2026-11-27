@@ -15,11 +15,10 @@ import {
   type AgendaDay,
 } from "@/lib/queries/agenda";
 import { getSettings } from "@/lib/settings";
+import { isRealDate } from "@/lib/validation/date";
 
 export const metadata = { title: "Agenda" };
 export const dynamic = "force-dynamic";
-
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 export default async function AgendaPage({
   searchParams,
@@ -32,7 +31,7 @@ export default async function AgendaPage({
   const settings = await getSettings();
   const today = formatInTimeZone(new Date(), settings.timezone, "yyyy-MM-dd");
   const date =
-    params.date && DATE_PATTERN.test(params.date) ? params.date : today;
+    params.date && isRealDate(params.date) ? params.date : today;
   const view = params.view === "week" ? "week" : "day";
 
   const [options, data] = await Promise.all([
@@ -44,7 +43,30 @@ export default async function AgendaPage({
 
   const columns = scope
     ? options.barbers.filter((barber) => barber.id === scope)
-    : options.barbers;
+    : [...options.barbers];
+
+  // Barbeiros inativos com histórico no dia continuam visíveis na agenda.
+  if (view === "day") {
+    const dayData = data as AgendaDay;
+    const known = new Set(columns.map((column) => column.id));
+
+    for (const appointment of dayData.appointments) {
+      if (!known.has(appointment.barberId)) {
+        columns.push({
+          id: appointment.barberId,
+          name: appointment.barberName,
+        });
+        known.add(appointment.barberId);
+      }
+    }
+
+    for (const block of dayData.blocks) {
+      if (!known.has(block.barberId)) {
+        columns.push({ id: block.barberId, name: block.barberName });
+        known.add(block.barberId);
+      }
+    }
+  }
 
   const dateLabel = formatInTimeZone(
     new Date(`${date}T12:00:00Z`),

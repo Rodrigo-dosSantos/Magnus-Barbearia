@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -95,35 +95,44 @@ export function BookingWizard({
   const service = services.find((item) => item.id === serviceId) ?? null;
   const barber = barbers.find((item) => item.id === barberId) ?? null;
 
-  async function loadSlots(nextDate: string): Promise<void> {
-    if (!serviceId || !barberId) {
+  useEffect(() => {
+    if (!serviceId || !barberId || !date) {
+      setSlots([]);
+      setLoadingSlots(false);
       return;
     }
 
-    setDate(nextDate);
-    setSlots([]);
-    setSelectedSlot(null);
+    let cancelled = false;
+    setLoadingSlots(true);
     setError(null);
 
-    if (!nextDate) {
-      return;
-    }
+    getAvailabilityAction({ barberId, serviceId, date })
+      .then((result) => {
+        if (cancelled) {
+          return;
+        }
 
-    setLoadingSlots(true);
-    const result = await getAvailabilityAction({
-      barberId,
-      serviceId,
-      date: nextDate,
-    });
-    setLoadingSlots(false);
+        setLoadingSlots(false);
 
-    if (!result.ok) {
-      setError(result.message);
-      return;
-    }
+        if (!result.ok) {
+          setError(result.message);
+          setSlots([]);
+          return;
+        }
 
-    setSlots(result.data);
-  }
+        setSlots(result.data);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoadingSlots(false);
+          setError("Não foi possível carregar os horários.");
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [serviceId, barberId, date]);
 
   async function checkCoverage(): Promise<void> {
     if (!serviceId || phone.trim().length < 10) {
@@ -213,6 +222,10 @@ export function BookingWizard({
               type="button"
               onClick={() => {
                 setServiceId(item.id);
+                setCoverage(null);
+                setSelectedSlot(null);
+                setSlots([]);
+                setError(null);
                 setStep(1);
               }}
               className="flex w-full items-center justify-between gap-4 rounded-2xl border border-navy-900/10 bg-white px-5 py-4 text-left transition hover:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
@@ -247,6 +260,9 @@ export function BookingWizard({
               type="button"
               onClick={() => {
                 setBarberId(item.id);
+                setSelectedSlot(null);
+                setSlots([]);
+                setError(null);
                 setStep(2);
               }}
               className="flex w-full items-center justify-between gap-4 rounded-2xl border border-navy-900/10 bg-white px-5 py-4 text-left transition hover:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
@@ -281,7 +297,9 @@ export function BookingWizard({
               max={maxDate}
               value={date}
               onChange={(event) => {
-                void loadSlots(event.target.value);
+                setDate(event.target.value);
+                setSelectedSlot(null);
+                setError(null);
               }}
             />
             <p className="text-xs text-navy-900/50">

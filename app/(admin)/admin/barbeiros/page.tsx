@@ -1,7 +1,7 @@
 import { BarberForm } from "@/components/admin/catalog/barber-form";
 import { ResetPasswordForm } from "@/components/admin/catalog/reset-password-form";
 import { Badge } from "@/components/ui/badge";
-import { toggleBarber } from "@/lib/actions/catalog";
+import { toggleBarberFormAction } from "./actions";
 import { requireOwner } from "@/lib/authz";
 import { getAllBarbers } from "@/lib/queries/catalog";
 import { formatPhoneBR } from "@/lib/phone";
@@ -67,7 +67,7 @@ export default async function BarbersPage() {
                   ) : null}
                 </div>
 
-                <form action={toggleBarber}>
+                <form action={toggleBarberFormAction}>
                   <input type="hidden" name="id" value={barber.id} />
                   <input
                     type="hidden"

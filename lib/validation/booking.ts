@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { dateOnlySchema } from "./date";
 
 export const publicBookingSchema = z.object({
   serviceId: z.string().uuid("Serviço inválido"),
@@ -15,3 +16,18 @@ export const publicBookingSchema = z.object({
 });
 
 export type PublicBookingInput = z.infer<typeof publicBookingSchema>;
+
+export const availabilityRequestSchema = z.object({
+  barberId: z.string().uuid("Barbeiro inválido"),
+  serviceId: z.string().uuid("Serviço inválido"),
+  date: dateOnlySchema,
+});
+
+export type AvailabilityRequestInput = z.infer<
+  typeof availabilityRequestSchema
+>;
+
+export const planCoverageRequestSchema = z.object({
+  phone: z.string().min(8, "Telefone inválido").max(20, "Telefone inválido"),
+  serviceId: z.string().uuid("Serviço inválido"),
+});

@@ -1,7 +1,7 @@
 import { addMinutes, addDays } from "date-fns";
 import { formatInTimeZone, fromZonedTime } from "date-fns-tz";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { createPublicBooking } from "@/lib/actions/booking";
+import { createPublicBookingCore as createPublicBooking } from "@/lib/booking/create";
 import { getAvailabilityForDate } from "@/lib/queries/availability";
 import { resetDb, seedBarberAndService, sql } from "./helpers";
 
@@ -141,6 +141,24 @@ describe("reserva pública", () => {
 
     expect(result.ok).toBe(false);
     expect(result.ok === false && result.code).toBe("SLOT_TAKEN");
+  });
+
+  it("recusa UUID inválido e data de calendário inexistente", async () => {
+    const { date, serviceId, barberId } = await seedAvailability();
+
+    const badDate = await getAvailabilityForDate({
+      barberId,
+      serviceId,
+      date: "2026-02-31",
+    });
+    expect(badDate).toMatchObject({ ok: false, code: "VALIDATION" });
+
+    const badId = await getAvailabilityForDate({
+      barberId: "nao-e-uuid",
+      serviceId,
+      date,
+    });
+    expect(badId).toMatchObject({ ok: false, code: "VALIDATION" });
   });
 
   it("corrida: duas submissões simultâneas geram uma única reserva", async () => {

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { httpUrlSchema } from "./url";
 
 const timePattern = /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/;
 
@@ -51,12 +52,12 @@ export const settingsInputSchema = z.object({
   shopWhatsappE164: z
     .string()
     .regex(/^\+[1-9]\d{9,14}$/, "Informe o WhatsApp com DDI e DDD"),
-  instagramUrl: z.string().url("Informe uma URL válida").or(z.literal("")),
+  instagramUrl: httpUrlSchema.or(z.literal("")),
   addressLine: z
     .string()
     .min(3, "Informe o endereço")
     .max(200, "Endereço muito longo"),
-  mapsUrl: z.string().url("Informe uma URL válida").or(z.literal("")),
+  mapsUrl: httpUrlSchema.or(z.literal("")),
 });
 
 export type SettingsInput = z.infer<typeof settingsInputSchema>;

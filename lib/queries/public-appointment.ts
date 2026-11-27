@@ -21,6 +21,7 @@ export type PublicAppointment = {
   planQuota: number | null;
   planUsed: number | null;
   planUsageCost: number;
+  planConsumedAt: Date | null;
 };
 
 export async function getAppointmentByToken(
@@ -46,6 +47,7 @@ export async function getAppointmentByToken(
       planQuota: subscriptions.quotaTotal,
       planUsed: subscriptions.usedCount,
       planUsageCost: appointments.planUsageCost,
+      planConsumedAt: appointments.planConsumedAt,
     })
     .from(appointments)
     .innerJoin(clients, eq(appointments.clientId, clients.id))

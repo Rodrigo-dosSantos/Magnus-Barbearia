@@ -1,6 +1,6 @@
 import { ServiceForm, type ServiceFormValue } from "@/components/admin/catalog/service-form";
 import { Badge } from "@/components/ui/badge";
-import { toggleService } from "@/lib/actions/catalog";
+import { toggleServiceFormAction } from "./actions";
 import { requireOwner } from "@/lib/authz";
 import { getAllServices } from "@/lib/queries/catalog";
 
@@ -90,7 +90,7 @@ export default async function ServicesPage() {
                     </p>
                   </div>
 
-                  <form action={toggleService}>
+                  <form action={toggleServiceFormAction}>
                     <input type="hidden" name="id" value={service.id} />
                     <input
                       type="hidden"

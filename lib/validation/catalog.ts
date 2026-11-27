@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { httpUrlSchema } from "./url";
 
 export const serviceInputSchema = z.object({
   id: z.string().uuid().optional(),
@@ -45,7 +46,7 @@ export const barberCreateSchema = z.object({
     .string()
     .min(10, "A senha temporária precisa ter 10 caracteres"),
   bio: z.string().trim().max(500).optional(),
-  photoUrl: z.string().trim().url("URL inválida").or(z.literal("")).optional(),
+  photoUrl: httpUrlSchema.or(z.literal("")).optional(),
 });
 
 export type BarberCreateInput = z.infer<typeof barberCreateSchema>;
@@ -55,7 +56,7 @@ export const barberUpdateSchema = z.object({
   name: z.string().trim().min(2, "Informe o nome").max(80),
   whatsapp: z.string().min(8, "WhatsApp inválido").max(20),
   bio: z.string().trim().max(500).optional(),
-  photoUrl: z.string().trim().url("URL inválida").or(z.literal("")).optional(),
+  photoUrl: httpUrlSchema.or(z.literal("")).optional(),
 });
 
 export type BarberUpdateInput = z.infer<typeof barberUpdateSchema>;

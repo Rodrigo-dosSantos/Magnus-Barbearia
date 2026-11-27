@@ -1,13 +1,13 @@
 import { z } from "zod";
+import { dateOnlySchema } from "./date";
 import { timeToMinutes } from "@/lib/validation/settings";
 
-const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const timePattern = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 export const manualAppointmentSchema = z.object({
   barberId: z.string().uuid("Barbeiro inválido"),
   serviceId: z.string().uuid("Serviço inválido"),
-  date: z.string().regex(datePattern, "Data inválida"),
+  date: dateOnlySchema,
   time: z.string().regex(timePattern, "Horário inválido"),
   clientName: z
     .string()
@@ -26,7 +26,7 @@ export type ManualAppointmentInput = z.infer<typeof manualAppointmentSchema>;
 export const timeBlockSchema = z
   .object({
     barberId: z.string().uuid("Barbeiro inválido"),
-    date: z.string().regex(datePattern, "Data inválida"),
+    date: dateOnlySchema,
     startsAt: z.string().regex(timePattern, "Horário inicial inválido"),
     endsAt: z.string().regex(timePattern, "Horário final inválido"),
     reason: z

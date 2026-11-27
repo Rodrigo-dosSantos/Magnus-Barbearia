@@ -1,4 +1,13 @@
-import { and, desc, eq, gt, gte, isNull, lte, sql as drizzleSql } from "drizzle-orm";
+import {
+  and,
+  desc,
+  eq,
+  gt,
+  gte,
+  isNull,
+  lte,
+  sql as drizzleSql,
+} from "drizzle-orm";
 import { db } from "@/db";
 import {
   appointments,
@@ -9,6 +18,8 @@ import {
   subscriptions,
 } from "@/db/schema";
 import { computeQuota } from "./quota";
+
+export type Executor = Pick<typeof db, "select">;
 
 export type PlanEligibility = {
   isSubscriber: boolean;
@@ -44,14 +55,14 @@ const emptyEligibility: PlanEligibility = {
   reason: "NOT_SUBSCRIBER",
 };
 
-export async function getPlanEligibility(input: {
-  phoneE164: string;
-  serviceId: string;
-  now?: Date;
-}): Promise<PlanEligibility> {
+async function computeEligibility(
+  executor: Executor,
+  input: { phoneE164: string; serviceId: string; now?: Date },
+  lockSubscription: boolean,
+): Promise<PlanEligibility> {
   const now = input.now ?? new Date();
 
-  const [client] = await db
+  const [client] = await executor
     .select()
     .from(clients)
     .where(eq(clients.phoneE164, input.phoneE164))
@@ -61,7 +72,7 @@ export async function getPlanEligibility(input: {
     return emptyEligibility;
   }
 
-  const [service] = await db
+  const [service] = await executor
     .select()
     .from(services)
     .where(eq(services.id, input.serviceId))
@@ -71,7 +82,7 @@ export async function getPlanEligibility(input: {
     return emptyEligibility;
   }
 
-  const [subscription] = await db
+  const subscriptionQuery = executor
     .select({
       id: subscriptions.id,
       planId: subscriptions.planId,
@@ -92,14 +103,17 @@ export async function getPlanEligibility(input: {
         gte(subscriptions.cycleEnd, now),
       ),
     )
-    .orderBy(desc(subscriptions.cycleStart))
-    .limit(1);
+    .orderBy(desc(subscriptions.cycleStart));
+
+  const [subscription] = lockSubscription
+    ? await subscriptionQuery.for("update").limit(1)
+    : await subscriptionQuery.limit(1);
 
   if (!subscription || !subscription.planActive) {
     return emptyEligibility;
   }
 
-  const [coverage] = await db
+  const [coverage] = await executor
     .select({ serviceId: planServices.serviceId })
     .from(planServices)
     .where(
@@ -110,7 +124,7 @@ export async function getPlanEligibility(input: {
     )
     .limit(1);
 
-  const [pending] = await db
+  const [pending] = await executor
     .select({
       total: drizzleSql<number>`coalesce(sum(${appointments.planUsageCost}), 0)::int`,
     })
@@ -157,4 +171,18 @@ export async function getPlanEligibility(input: {
     usageCost,
     reason,
   };
+}
+
+export async function getPlanEligibility(
+  input: { phoneE164: string; serviceId: string; now?: Date },
+  executor: Executor = db,
+): Promise<PlanEligibility> {
+  return computeEligibility(executor, input, false);
+}
+
+export async function reserveQuotaForBooking(
+  executor: Executor,
+  input: { phoneE164: string; serviceId: string; now?: Date },
+): Promise<PlanEligibility> {
+  return computeEligibility(executor, input, true);
 }

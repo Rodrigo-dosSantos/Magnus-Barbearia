@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { ActionResult } from "@/lib/action-result";
+import { fail, type ActionResult } from "@/lib/action-result";
 import { requireOwner } from "@/lib/authz";
 import {
   cancelSubscriptionAsActor,
@@ -11,6 +11,7 @@ import {
   upsertPlanAsActor,
 } from "@/lib/plans/service";
 import type { PlanInput, SubscriptionInput } from "@/lib/validation/plan";
+import { idSchema } from "@/lib/validation/id";
 
 function revalidatePlans(): void {
   revalidatePath("/admin/planos");
@@ -33,17 +34,24 @@ export async function savePlan(
   return result;
 }
 
-export async function togglePlan(formData: FormData): Promise<void> {
-  const actor = await requireOwner();
-  const id = String(formData.get("id") ?? "");
-  const active = String(formData.get("active") ?? "") === "true";
-  const result = await setPlanActiveAsActor(actor, id, active);
+export async function togglePlan(
+  formData: FormData,
+): Promise<ActionResult<{ id: string; active: boolean }>> {
+  const parsed = idSchema.safeParse(String(formData.get("id") ?? ""));
 
-  if (!result.ok) {
-    throw new Error(result.message);
+  if (!parsed.success) {
+    return fail("VALIDATION", "Plano inválido");
   }
 
-  revalidatePlans();
+  const active = String(formData.get("active") ?? "") === "true";
+  const actor = await requireOwner();
+  const result = await setPlanActiveAsActor(actor, parsed.data, active);
+
+  if (result.ok) {
+    revalidatePlans();
+  }
+
+  return result;
 }
 
 export async function createSubscription(
@@ -59,26 +67,40 @@ export async function createSubscription(
   return result;
 }
 
-export async function renewSubscription(formData: FormData): Promise<void> {
-  const actor = await requireOwner();
-  const id = String(formData.get("id") ?? "");
-  const result = await renewSubscriptionAsActor(actor, id);
+export async function renewSubscription(
+  formData: FormData,
+): Promise<ActionResult<{ id: string }>> {
+  const parsed = idSchema.safeParse(String(formData.get("id") ?? ""));
 
-  if (!result.ok) {
-    throw new Error(result.message);
+  if (!parsed.success) {
+    return fail("VALIDATION", "Assinatura inválida");
   }
 
-  revalidatePlans();
+  const actor = await requireOwner();
+  const result = await renewSubscriptionAsActor(actor, parsed.data);
+
+  if (result.ok) {
+    revalidatePlans();
+  }
+
+  return result;
 }
 
-export async function cancelSubscription(formData: FormData): Promise<void> {
-  const actor = await requireOwner();
-  const id = String(formData.get("id") ?? "");
-  const result = await cancelSubscriptionAsActor(actor, id);
+export async function cancelSubscription(
+  formData: FormData,
+): Promise<ActionResult<{ id: string }>> {
+  const parsed = idSchema.safeParse(String(formData.get("id") ?? ""));
 
-  if (!result.ok) {
-    throw new Error(result.message);
+  if (!parsed.success) {
+    return fail("VALIDATION", "Assinatura inválida");
   }
 
-  revalidatePlans();
+  const actor = await requireOwner();
+  const result = await cancelSubscriptionAsActor(actor, parsed.data);
+
+  if (result.ok) {
+    revalidatePlans();
+  }
+
+  return result;
 }

@@ -256,6 +256,18 @@ describe("gestão de assinaturas", () => {
     expect(result).toMatchObject({ ok: false, code: "ALREADY_ACTIVE" });
   });
 
+  it("recusa data de calendário inexistente na assinatura", async () => {
+    const base = await seedBase({});
+
+    const result = await createSubscriptionAsActor(owner, {
+      clientId: base.clientId,
+      planId: base.planId,
+      startDate: "2026-02-31",
+    });
+
+    expect(result).toMatchObject({ ok: false, code: "VALIDATION" });
+  });
+
   it("renova encerrando o ciclo anterior e zerando a cota", async () => {
     const base = await seedBase({});
     await sql`UPDATE subscriptions SET used_count = 3`;
@@ -272,6 +284,16 @@ describe("gestão de assinaturas", () => {
     expect(rows[1].status).toBe("ACTIVE");
     expect(rows[1].used_count).toBe(0);
     expect(rows[1].renewed_from_id).toBe(base.subscriptionId);
+
+    const [client] = await sql`
+      SELECT phone_e164 FROM clients WHERE id = ${base.clientId}
+    `;
+    const eligibility = await getPlanEligibility({
+      phoneE164: client.phone_e164 as string,
+      serviceId: base.serviceId,
+    });
+    expect(eligibility.isSubscriber).toBe(true);
+    expect(eligibility.remainingUses).toBe(4);
   });
 
   it("cancela assinatura ativa", async () => {

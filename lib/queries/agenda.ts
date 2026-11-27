@@ -25,8 +25,7 @@ import type {
   BookingSource,
 } from "@/db/schema";
 import { getSettings } from "@/lib/settings";
-
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+import { isRealDate } from "@/lib/validation/date";
 
 export type AgendaAppointment = {
   id: string;
@@ -86,7 +85,7 @@ export async function getAgendaDay(
   date: string,
   barberId: string | null = null,
 ): Promise<AgendaDay> {
-  if (!DATE_PATTERN.test(date)) {
+  if (!isRealDate(date)) {
     return { date, appointments: [], blocks: [] };
   }
 
@@ -246,6 +245,13 @@ export async function getAppointmentsList(input: {
   if (input.status && input.status !== "ALL") {
     conditions.push(eq(appointments.status, input.status));
   }
+
+  conditions.push(
+    or(
+      ne(appointments.status, "PENDING"),
+      gt(appointments.expiresAt, new Date()),
+    ),
+  );
 
   if (input.query?.trim()) {
     const term = `%${input.query.trim()}%`;

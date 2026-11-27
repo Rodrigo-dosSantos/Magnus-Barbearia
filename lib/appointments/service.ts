@@ -21,6 +21,7 @@ import {
 import { expireStalePending } from "@/lib/booking/expire";
 import { normalizePhoneBR } from "@/lib/phone";
 import { getPlanEligibility } from "@/lib/plans/eligibility";
+import { idSchema } from "@/lib/validation/id";
 import { consumeQuota, refundQuota } from "@/lib/plans/quota-actions";
 import {
   assertTransition,
@@ -85,7 +86,8 @@ type TransitionOutcome =
   | { kind: "not_found" }
   | { kind: "forbidden" }
   | { kind: "invalid"; message: string }
-  | { kind: "quota"; message: string };
+  | { kind: "quota"; message: string }
+  | { kind: "expired" };
 
 export async function transitionAppointment(
   actor: SessionUser,
@@ -93,6 +95,10 @@ export async function transitionAppointment(
   to: TransitionTarget,
   options: TransitionOptions = {},
 ): Promise<ActionResult<{ id: string; status: AppointmentStatus }>> {
+  if (!idSchema.safeParse(id).success) {
+    return fail("VALIDATION", "Agendamento inválido");
+  }
+
   const outcome = await db.transaction(
     async (tx): Promise<TransitionOutcome> => {
       const [appointment] = await tx
@@ -104,6 +110,26 @@ export async function transitionAppointment(
 
       if (!appointment) {
         return { kind: "not_found" };
+      }
+
+      const now = new Date();
+
+      if (
+        appointment.status === "PENDING" &&
+        appointment.expiresAt &&
+        appointment.expiresAt <= now
+      ) {
+        await tx
+          .update(appointments)
+          .set({ status: "EXPIRED" })
+          .where(
+            and(
+              eq(appointments.id, appointment.id),
+              eq(appointments.status, "PENDING"),
+            ),
+          );
+
+        return { kind: "expired" };
       }
 
       try {
@@ -126,7 +152,6 @@ export async function transitionAppointment(
         throw error;
       }
 
-      const now = new Date();
       const patch: Partial<typeof appointments.$inferInsert> = { status: to };
 
       if (to === "CONFIRMED") {
@@ -189,6 +214,11 @@ export async function transitionAppointment(
       return fail("INVALID_TRANSITION", outcome.message);
     case "quota":
       return fail("QUOTA_EXHAUSTED", outcome.message);
+    case "expired":
+      return fail(
+        "EXPIRED",
+        "Este pedido expirou e o horário voltou a ficar livre.",
+      );
     default:
       return ok({ id: outcome.id, status: outcome.status });
   }

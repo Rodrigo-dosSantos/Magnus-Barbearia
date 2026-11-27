@@ -1,6 +1,6 @@
 "use server";
 
-import { saveService } from "@/lib/actions/catalog";
+import { saveService, toggleService } from "@/lib/actions/catalog";
 
 export type CatalogFormState = {
   error?: string;
@@ -33,4 +33,10 @@ export async function serviceFormAction(
   }
 
   return { success: id ? "Serviço atualizado." : "Serviço criado." };
+}
+
+export async function toggleServiceFormAction(
+  formData: FormData,
+): Promise<void> {
+  await toggleService(formData);
 }

@@ -261,8 +261,9 @@ export async function renewSubscriptionAsActor(
     return fail("PLAN_UNAVAILABLE", "Plano indisponível");
   }
 
-  const cycleStart =
-    subscription.cycleEnd > now ? subscription.cycleEnd : now;
+  // Renovação imediata: o novo ciclo começa agora. Assim não existe janela
+  // sem cobertura entre o fim do ciclo antigo e o início do novo.
+  const cycleStart = now;
 
   const created = await db.transaction(async (tx) => {
     await tx

@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto";
 import {
   resetBarberPassword,
   saveBarber,
+  toggleBarber,
   updateBarber,
 } from "@/lib/actions/catalog";
 
@@ -79,4 +80,10 @@ export async function resetPasswordFormAction(
     tempPassword: result.data.tempPassword,
     email,
   };
+}
+
+export async function toggleBarberFormAction(
+  formData: FormData,
+): Promise<void> {
+  await toggleBarber(formData);
 }

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ConfirmationCountdown } from "@/components/site/confirmation-countdown";
 import { maskPhone } from "@/lib/phone";
 import { getAppointmentByToken } from "@/lib/queries/public-appointment";
+import { projectPlanUsage } from "@/lib/plans/display";
 import { getSettings } from "@/lib/settings";
 import { buildBookingMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -47,9 +48,14 @@ export default async function ConfirmationPage({
     settings.timezone,
     "HH:mm",
   );
-  const isPending = appointment.status === "PENDING";
-  const canSend =
-    appointment.status === "PENDING" || appointment.status === "CONFIRMED";
+  const now = new Date();
+  const activePending =
+    appointment.status === "PENDING" &&
+    (!appointment.expiresAt || appointment.expiresAt > now);
+  const expiredPending =
+    appointment.status === "PENDING" && !activePending;
+  const isPending = activePending;
+  const canSend = activePending || appointment.status === "CONFIRMED";
 
   const plan =
     appointment.coveredByPlan &&
@@ -58,10 +64,12 @@ export default async function ConfirmationPage({
     appointment.planUsed !== null
       ? {
           name: appointment.planName,
-          used: Math.min(
-            appointment.planQuota,
-            appointment.planUsed + appointment.planUsageCost,
-          ),
+          used: projectPlanUsage({
+            used: appointment.planUsed,
+            total: appointment.planQuota,
+            cost: appointment.planUsageCost,
+            consumed: Boolean(appointment.planConsumedAt),
+          }),
           total: appointment.planQuota,
         }
       : undefined;
@@ -94,14 +102,18 @@ export default async function ConfirmationPage({
             Pedido enviado
           </p>
           <h1 className="mt-2 font-display text-3xl text-navy-900">
-            {statusLabels[appointment.status] ?? appointment.status}
+            {expiredPending
+              ? "Expirado"
+              : statusLabels[appointment.status] ?? appointment.status}
           </h1>
           <p className="mt-3 text-navy-900/60">
-            {isPending
-              ? "Seu horário está reservado. Agora envie a mensagem para o barbeiro confirmar a conversa."
-              : appointment.status === "CONFIRMED"
-                ? "Seu horário está confirmado. Se precisar remarcar, fale com o barbeiro no WhatsApp."
-                : "Este é o resumo do seu agendamento."}
+            {expiredPending
+              ? "Esta reserva expirou e o horário voltou a ficar livre. Escolha um novo horário para reservar de novo."
+              : isPending
+                ? "Seu horário está reservado. Agora envie a mensagem para o barbeiro confirmar a conversa."
+                : appointment.status === "CONFIRMED"
+                  ? "Seu horário está confirmado. Se precisar remarcar, fale com o barbeiro no WhatsApp."
+                  : "Este é o resumo do seu agendamento."}
           </p>
 
           {isPending && appointment.expiresAt ? (
@@ -123,7 +135,10 @@ export default async function ConfirmationPage({
             <Row label="Cliente" value={appointment.clientName} />
             <Row label="WhatsApp" value={maskPhone(appointment.clientPhone)} />
             {plan ? (
-              <Row label="Plano" value={` ·  de  usos`} />
+              <Row
+                label="Plano"
+                value={`${plan.name} · ${plan.used} de ${plan.total} usos`}
+              />
             ) : null}
           </dl>
 

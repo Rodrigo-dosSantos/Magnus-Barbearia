@@ -10,7 +10,7 @@ if (!connectionString) {
 
 export const sql = postgres(connectionString, {
   prepare: false,
-  max: 1,
+  max: 5,
 });
 
 export const db = drizzle(sql, { schema });

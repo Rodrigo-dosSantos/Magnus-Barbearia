@@ -2,7 +2,7 @@ import { addDays } from "date-fns";
 import { formatInTimeZone, fromZonedTime } from "date-fns-tz";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import type { SessionUser } from "@/lib/authz-guards";
-import { createPublicBooking } from "@/lib/actions/booking";
+import { createPublicBookingCore as createPublicBooking } from "@/lib/booking/create";
 import { transitionAppointment } from "@/lib/appointments/service";
 import { createManualAppointmentForActor } from "@/lib/appointments/service";
 import { resetDb, seedBarberAndService, sql } from "./helpers";
@@ -295,6 +295,69 @@ describe("consumo e devolução na operação", () => {
     `;
     expect(row.covered_by_plan).toBe(true);
     expect(row.plan_consumed_at).not.toBeNull();
+  });
+
+  it("reenvio do mesmo pedido devolve a reserva mesmo com a cota cheia", async () => {
+    const base = await seedPlan({ quota: 1 });
+
+    const first = await createPublicBooking(bookingInput(base, "09:00"), {
+      ip: IP,
+    });
+    const second = await createPublicBooking(bookingInput(base, "09:00"), {
+      ip: IP,
+    });
+
+    expect(first.ok).toBe(true);
+    expect(second.ok).toBe(true);
+
+    if (first.ok && second.ok) {
+      expect(second.data.id).toBe(first.data.id);
+    }
+
+    const [row] = await sql`SELECT count(*)::int AS count FROM appointments`;
+    expect(row.count).toBe(1);
+  });
+
+  it("confirma como avulso quando a cota estourou", async () => {
+    const base = await seedPlan({ quota: 1, used: 1 });
+    const owner = await ownerActor();
+    const id = await insertCoveredPending(base, "09:00");
+
+    const result = await transitionAppointment(owner, id, "CONFIRMED", {
+      overrideCoverage: true,
+    });
+
+    expect(result.ok).toBe(true);
+    expect(await usedCount(base.subscriptionId)).toBe(1);
+
+    const [row] = await sql`
+      SELECT status, covered_by_plan, plan_consumed_at
+      FROM appointments WHERE id = ${id}
+    `;
+    expect(row.status).toBe("CONFIRMED");
+    expect(row.covered_by_plan).toBe(false);
+    expect(row.plan_consumed_at).toBeNull();
+  });
+
+  it("duas reservas cobertas simultâneas não estouram a cota", async () => {
+    const base = await seedPlan({ quota: 1 });
+
+    const results = await Promise.all([
+      createPublicBooking(bookingInput(base, "09:00"), { ip: IP }),
+      createPublicBooking(bookingInput(base, "09:30"), { ip: IP }),
+    ]);
+
+    expect(results.filter((result) => result.ok)).toHaveLength(1);
+    expect(
+      results.filter(
+        (result) => !result.ok && result.code === "QUOTA_EXHAUSTED",
+      ),
+    ).toHaveLength(1);
+
+    const [row] = await sql`
+      SELECT count(*)::int AS count FROM appointments WHERE covered_by_plan = true
+    `;
+    expect(row.count).toBe(1);
   });
 
   it("duas confirmações simultâneas não estouram a cota", async () => {

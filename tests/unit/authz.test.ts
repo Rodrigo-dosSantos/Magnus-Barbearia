@@ -30,4 +30,10 @@ describe("guardas de autorização", () => {
   it("dono acessa qualquer escopo", () => {
     expect(() => assertBarberScope(owner, "barber-2")).not.toThrow();
   });
+
+  it("barbeiro sem vínculo não acessa escopo algum", () => {
+    expect(() =>
+      assertBarberScope({ role: "BARBER", barberId: null }, "barber-1"),
+    ).toThrow(ForbiddenError);
+  });
 });

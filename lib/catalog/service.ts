@@ -295,11 +295,24 @@ export async function setBarberActiveAsActor(
     throw error;
   }
 
-  const [updated] = await db
-    .update(barbers)
-    .set({ active })
-    .where(eq(barbers.id, id))
-    .returning({ id: barbers.id, active: barbers.active });
+  const updated = await db.transaction(async (tx) => {
+    const [barber] = await tx
+      .update(barbers)
+      .set({ active })
+      .where(eq(barbers.id, id))
+      .returning({ id: barbers.id, active: barbers.active });
+
+    if (!barber) {
+      return null;
+    }
+
+    await tx
+      .update(users)
+      .set({ active })
+      .where(eq(users.barberId, id));
+
+    return barber;
+  });
 
   if (!updated) {
     return fail("NOT_FOUND", "Barbeiro não encontrado");

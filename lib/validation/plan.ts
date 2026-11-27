@@ -1,6 +1,5 @@
 import { z } from "zod";
-
-const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+import { dateOnlySchema } from "./date";
 
 export const planInputSchema = z.object({
   id: z.string().uuid().optional(),
@@ -33,7 +32,7 @@ export type PlanInput = z.infer<typeof planInputSchema>;
 export const subscriptionInputSchema = z.object({
   clientId: z.string().uuid("Cliente inválido"),
   planId: z.string().uuid("Plano inválido"),
-  startDate: z.string().regex(datePattern, "Data inválida"),
+  startDate: dateOnlySchema,
 });
 
 export type SubscriptionInput = z.infer<typeof subscriptionInputSchema>;
