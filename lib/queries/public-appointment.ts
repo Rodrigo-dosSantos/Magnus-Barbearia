@@ -15,6 +15,7 @@ export type PublicAppointment = {
   barberName: string;
   barberWhatsapp: string;
   clientName: string;
+  clientPhone: string;
   coveredByPlan: boolean;
 };
 
@@ -35,6 +36,7 @@ export async function getAppointmentByToken(
       barberName: barbers.name,
       barberWhatsapp: barbers.whatsappE164,
       clientName: clients.name,
+      clientPhone: clients.phoneE164,
       coveredByPlan: appointments.coveredByPlan,
     })
     .from(appointments)
