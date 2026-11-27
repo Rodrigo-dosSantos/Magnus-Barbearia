@@ -7,3 +7,8 @@ out/
 *.tsbuildinfo
 test-results/
 playwright-report/
+
+.vercel/
+.vercel
+.env*
+.env*.local
