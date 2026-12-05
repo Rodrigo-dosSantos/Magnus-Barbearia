@@ -31,7 +31,7 @@ export function BarberForm({ barber }: { barber?: BarberFormValue }) {
       {barber ? <input type="hidden" name="id" value={barber.id} /> : null}
 
       <div className="space-y-1">
-        <label htmlFor={`barber-name-${prefix}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`barber-name-${prefix}`} className="text-xs font-medium text-parchment-400">
           Nome
         </label>
         <Input
@@ -44,7 +44,7 @@ export function BarberForm({ barber }: { barber?: BarberFormValue }) {
       </div>
 
       <div className="space-y-1">
-        <label htmlFor={`barber-whatsapp-${prefix}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`barber-whatsapp-${prefix}`} className="text-xs font-medium text-parchment-400">
           WhatsApp
         </label>
         <Input
@@ -60,14 +60,14 @@ export function BarberForm({ barber }: { barber?: BarberFormValue }) {
 
       {barber ? (
         <div className="space-y-1 sm:col-span-2">
-          <p className="text-xs font-medium text-navy-900/60">Login</p>
-          <p className="rounded-xl bg-cream px-4 py-3 text-sm text-navy-900/70">
+          <p className="text-xs font-medium text-parchment-400">Login</p>
+          <p className="rounded-xl bg-ink-950 px-4 py-3 text-sm text-parchment-400">
             {barber.email ?? "Sem login cadastrado"}
           </p>
         </div>
       ) : (
         <div className="space-y-1 sm:col-span-2">
-          <label htmlFor="barber-email" className="text-xs font-medium text-navy-900/60">
+          <label htmlFor="barber-email" className="text-xs font-medium text-parchment-400">
             E-mail de acesso
           </label>
           <Input
@@ -77,14 +77,14 @@ export function BarberForm({ barber }: { barber?: BarberFormValue }) {
             autoComplete="off"
             required
           />
-          <p className="text-xs text-navy-900/45">
+          <p className="text-xs text-parchment-400">
             A senha temporária é gerada pelo sistema e aparece uma única vez.
           </p>
         </div>
       )}
 
       <div className="space-y-1 sm:col-span-2">
-        <label htmlFor={`barber-bio-${prefix}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`barber-bio-${prefix}`} className="text-xs font-medium text-parchment-400">
           Bio (opcional)
         </label>
         <Input
@@ -96,7 +96,7 @@ export function BarberForm({ barber }: { barber?: BarberFormValue }) {
       </div>
 
       <div className="space-y-1 sm:col-span-2">
-        <label htmlFor={`barber-photo-${prefix}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`barber-photo-${prefix}`} className="text-xs font-medium text-parchment-400">
           Foto por URL (opcional)
         </label>
         <Input
@@ -115,23 +115,23 @@ export function BarberForm({ barber }: { barber?: BarberFormValue }) {
       ) : null}
 
       {state.success ? (
-        <p role="status" className="rounded-lg bg-green-500/15 px-3 py-2 text-sm text-green-600 sm:col-span-2">
+        <p role="status" className="rounded-lg bg-gold/20 px-3 py-2 text-sm text-gold sm:col-span-2">
           {state.success}
         </p>
       ) : null}
 
       {state.tempPassword ? (
-        <div className="rounded-xl border border-gold-500/40 bg-gold-100 p-4 sm:col-span-2">
-          <p className="text-sm font-semibold text-navy-900">
+        <div className="rounded-xl border border-gold/60 bg-gold/10 p-4 sm:col-span-2">
+          <p className="text-sm font-semibold text-parchment-100">
             Senha temporária de {state.email}
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
-            <code className="rounded-lg bg-white px-3 py-2 text-sm text-navy-900">
+            <code className="rounded-lg bg-ink-900 px-3 py-2 text-sm text-parchment-100">
               {state.tempPassword}
             </code>
             <CopyButton value={state.tempPassword} />
           </div>
-          <p className="mt-2 text-xs text-navy-900/60">
+          <p className="mt-2 text-xs text-parchment-400">
             Ela não será exibida novamente. O barbeiro troca no primeiro acesso.
           </p>
         </div>

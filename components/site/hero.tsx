@@ -14,13 +14,13 @@ export function Hero({
   const street = addressLine.split("—")[0]?.trim() || addressLine;
 
   return (
-    <section className="relative overflow-hidden bg-navy-gradient">
+    <section className="relative overflow-hidden bg-ink-gradient">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-40"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 18% 18%, rgba(210,169,89,0.18), transparent 42%), radial-gradient(circle at 82% 80%, rgba(148,199,62,0.08), transparent 36%)",
+            "radial-gradient(circle at 18% 18%, rgba(174,124,59,0.20), transparent 42%), radial-gradient(circle at 82% 80%, rgba(101,68,33,0.16), transparent 36%)",
         }}
       />
       <div
@@ -28,7 +28,7 @@ export function Hero({
         className="pointer-events-none absolute inset-0 opacity-[0.05]"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(251,246,236,0.9) 0.5px, transparent 0.5px)",
+            "radial-gradient(rgba(236,224,204,0.9) 0.5px, transparent 0.5px)",
           backgroundSize: "5px 5px",
         }}
       />
@@ -36,7 +36,7 @@ export function Hero({
       <div className="relative mx-auto flex max-w-3xl flex-col items-center px-5 py-16 text-center sm:py-20">
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
           <PoleStripe className="h-2 w-24 rounded-full" />
-          <p className="text-center text-[10px] font-semibold uppercase tracking-[0.35em] text-gold-500">
+          <p className="text-center text-[10px] font-semibold uppercase tracking-[0.35em] text-gold">
             Caxias do Sul · Cidade Nova
           </p>
         </div>
@@ -44,9 +44,9 @@ export function Hero({
         <div className="relative mt-8 w-full max-w-[300px] sm:max-w-[340px]">
           <div
             aria-hidden="true"
-            className="absolute -inset-3 rounded-t-[10rem] border border-gold-500/25"
+            className="absolute -inset-3 rounded-t-[10rem] border border-gold/40"
           />
-          <div className="relative overflow-hidden rounded-t-[9rem] border border-gold-500/50 bg-black">
+          <div className="relative overflow-hidden rounded-t-[9rem] border border-gold/60 bg-ink-950">
             <Image
               src="/images/logo.png"
               alt="Logo da Magnus Barbearia: águia coroada em dourado"
@@ -59,15 +59,15 @@ export function Hero({
           </div>
         </div>
 
-        <h1 className="mt-8 text-balance font-display text-4xl leading-[1.05] text-gold-500 sm:text-5xl lg:text-6xl">
+        <h1 className="mt-8 text-balance font-display text-4xl leading-[1.05] text-gold sm:text-5xl lg:text-6xl">
           Mais que um corte, sua identidade!
         </h1>
 
-        <p className="mt-8 text-balance font-display text-4xl leading-[1.05] text-gold-500 sm:text-5xl lg:text-6xl">
+        <p className="mt-8 text-balance font-display text-4xl leading-[1.05] text-gold sm:text-5xl lg:text-6xl">
           A cadeira reservada para você.
         </p>
 
-        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-gold-100/75">
+        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-parchment-400">
           Corte, barba e plano mensal na Magnus.
           <br />
           Escolha o seu horário.
@@ -76,30 +76,30 @@ export function Hero({
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/agendar"
-            className="inline-flex h-14 items-center justify-center rounded-full bg-green-gradient px-8 text-base font-semibold text-navy-900 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900"
+            className="inline-flex h-14 items-center justify-center rounded-full bg-gold-gradient px-8 text-base font-semibold text-ink-950 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             Agendar horário
           </Link>
           <a
             href="#servicos"
-            className="inline-flex h-14 items-center justify-center rounded-full border border-gold-500/50 px-8 text-base font-semibold text-gold-500 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+            className="inline-flex h-14 items-center justify-center rounded-full border border-gold/60 px-8 text-base font-semibold text-gold transition hover:bg-bronze-600/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             Ver serviços
           </a>
         </div>
 
-        <dl className="mt-10 grid w-full max-w-md grid-cols-2 gap-5 border-t border-gold-500/20 pt-5">
+        <dl className="mt-10 grid w-full max-w-md grid-cols-2 gap-5 border-t border-gold/50 pt-5">
           <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold-500">
+            <dt className="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold">
               Endereço
             </dt>
-            <dd className="mt-1 text-sm text-gold-100">{street}</dd>
+            <dd className="mt-1 text-sm text-parchment-100">{street}</dd>
           </div>
           <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold-500">
+            <dt className="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold">
               Funcionamento
             </dt>
-            <dd className="mt-1 text-sm text-gold-100">
+            <dd className="mt-1 text-sm text-parchment-100">
               {openDaysLabel(hours)}
             </dd>
           </div>

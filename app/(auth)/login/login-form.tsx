@@ -16,7 +16,7 @@ export function LoginForm() {
   return (
     <form action={formAction} className="mt-6 space-y-4">
       <div className="space-y-2">
-        <label htmlFor="email" className="text-sm font-medium text-navy-900">
+        <label htmlFor="email" className="text-sm font-medium text-parchment-100">
           E-mail
         </label>
         <Input
@@ -30,7 +30,7 @@ export function LoginForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="password" className="text-sm font-medium text-navy-900">
+        <label htmlFor="password" className="text-sm font-medium text-parchment-100">
           Senha
         </label>
         <Input

@@ -40,7 +40,7 @@ export function PasswordForm() {
           minLength={10}
           required
         />
-        <p className="text-xs text-navy-900/50">Mínimo de 10 caracteres.</p>
+        <p className="text-xs text-parchment-400">Mínimo de 10 caracteres.</p>
       </div>
 
       <div className="space-y-2">

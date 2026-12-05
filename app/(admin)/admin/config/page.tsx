@@ -21,8 +21,8 @@ export default async function ConfigPage() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="font-display text-3xl text-navy-900">Configurações</h1>
-        <p className="mt-2 text-navy-900/60">
+        <h1 className="font-display text-3xl text-parchment-100">Configurações</h1>
+        <p className="mt-2 text-parchment-400">
           Defina o funcionamento da barbearia, as regras da agenda e os dados
           que aparecem no site.
         </p>
@@ -31,16 +31,16 @@ export default async function ConfigPage() {
       {!bookable ? (
         <div
           role="status"
-          className="rounded-2xl border border-gold-500/40 bg-gold-100 px-5 py-4 text-sm text-navy-900"
+          className="rounded-2xl border border-gold/60 bg-gold/10 px-5 py-4 text-sm text-parchment-100"
         >
           Ainda não há serviço ativo. O agendamento público fica desativado até
           o primeiro serviço ser cadastrado.
         </div>
       ) : null}
 
-      <section className="rounded-2xl border border-navy-900/10 bg-white p-6">
-        <h2 className="font-display text-xl text-navy-900">Funcionamento</h2>
-        <p className="mt-1 text-sm text-navy-900/60">
+      <section className="rounded-2xl border border-bronze-700/70 bg-ink-900 p-6">
+        <h2 className="font-display text-xl text-parchment-100">Funcionamento</h2>
+        <p className="mt-1 text-sm text-parchment-400">
           Cada janela é um período de atendimento. Use duas janelas no mesmo dia
           para representar a pausa de almoço.
         </p>
@@ -49,8 +49,8 @@ export default async function ConfigPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-navy-900/10 bg-white p-6">
-        <h2 className="font-display text-xl text-navy-900">Regras e contato</h2>
+      <section className="rounded-2xl border border-bronze-700/70 bg-ink-900 p-6">
+        <h2 className="font-display text-xl text-parchment-100">Regras e contato</h2>
         <div className="mt-5">
           <SettingsForm settings={settings} />
         </div>

@@ -19,7 +19,7 @@ export function CopyButton({ value }: { value: string }) {
     <button
       type="button"
       onClick={() => void copy()}
-      className="rounded-lg bg-navy-900 px-3 py-2 text-xs font-semibold text-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+      className="rounded-lg border border-gold/40 bg-ink-900 px-3 py-2 text-xs font-semibold text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
     >
       {copied ? "Copiado!" : "Copiar"}
     </button>

@@ -82,10 +82,10 @@ export default async function AgendaPage({
       <header className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
               Agenda
             </p>
-            <h1 className="mt-1 font-display text-3xl capitalize text-navy-900">
+            <h1 className="mt-1 font-display text-3xl capitalize text-parchment-100">
               {dateLabel}
             </h1>
           </div>
@@ -93,19 +93,19 @@ export default async function AgendaPage({
           <nav className="flex items-center gap-2" aria-label="Navegação da agenda">
             <Link
               href={`/admin/agenda?date=${shiftDate(date, -step)}&view=${view}`}
-              className="inline-flex h-11 items-center rounded-full border border-navy-900/15 px-4 text-sm font-semibold"
+              className="inline-flex h-11 items-center rounded-full border border-bronze-600/80 px-4 text-sm font-semibold"
             >
               ←
             </Link>
             <Link
               href={`/admin/agenda?date=${today}&view=${view}`}
-              className="inline-flex h-11 items-center rounded-full border border-navy-900/15 px-4 text-sm font-semibold"
+              className="inline-flex h-11 items-center rounded-full border border-bronze-600/80 px-4 text-sm font-semibold"
             >
               Hoje
             </Link>
             <Link
               href={`/admin/agenda?date=${shiftDate(date, step)}&view=${view}`}
-              className="inline-flex h-11 items-center rounded-full border border-navy-900/15 px-4 text-sm font-semibold"
+              className="inline-flex h-11 items-center rounded-full border border-bronze-600/80 px-4 text-sm font-semibold"
             >
               →
             </Link>
@@ -117,8 +117,8 @@ export default async function AgendaPage({
             href={`/admin/agenda?date=${date}&view=day`}
             className={`inline-flex h-10 items-center rounded-full px-4 text-sm font-semibold ${
               view === "day"
-                ? "bg-navy-900 text-gold-500"
-                : "bg-white text-navy-900/70 ring-1 ring-navy-900/10"
+                ? "bg-ink-900 text-gold ring-1 ring-gold/60"
+                : "bg-ink-900 text-parchment-400 ring-1 ring-bronze-700/70"
             }`}
           >
             Dia
@@ -127,8 +127,8 @@ export default async function AgendaPage({
             href={`/admin/agenda?date=${date}&view=week`}
             className={`inline-flex h-10 items-center rounded-full px-4 text-sm font-semibold ${
               view === "week"
-                ? "bg-navy-900 text-gold-500"
-                : "bg-white text-navy-900/70 ring-1 ring-navy-900/10"
+                ? "bg-ink-900 text-gold ring-1 ring-gold/60"
+                : "bg-ink-900 text-parchment-400 ring-1 ring-bronze-700/70"
             }`}
           >
             Semana
@@ -137,13 +137,13 @@ export default async function AgendaPage({
       </header>
 
       <div className="grid gap-3 lg:grid-cols-2">
-        <details className="rounded-2xl border border-navy-900/10 bg-white p-4">
-          <summary className="cursor-pointer font-semibold text-navy-900">
+        <details className="rounded-2xl border border-bronze-700/70 bg-ink-900 p-4">
+          <summary className="cursor-pointer font-semibold text-parchment-100">
             Novo agendamento
           </summary>
           <div className="mt-4">
             {options.services.length === 0 || options.barbers.length === 0 ? (
-              <p className="text-sm text-navy-900/60">
+              <p className="text-sm text-parchment-400">
                 Cadastre ao menos um barbeiro e um serviço para criar
                 agendamentos.
               </p>
@@ -157,13 +157,13 @@ export default async function AgendaPage({
           </div>
         </details>
 
-        <details className="rounded-2xl border border-navy-900/10 bg-white p-4">
-          <summary className="cursor-pointer font-semibold text-navy-900">
+        <details className="rounded-2xl border border-bronze-700/70 bg-ink-900 p-4">
+          <summary className="cursor-pointer font-semibold text-parchment-100">
             Bloquear horário
           </summary>
           <div className="mt-4">
             {options.barbers.length === 0 ? (
-              <p className="text-sm text-navy-900/60">
+              <p className="text-sm text-parchment-400">
                 Cadastre ao menos um barbeiro para bloquear horários.
               </p>
             ) : (
@@ -208,7 +208,7 @@ function DayView({
 }) {
   if (columns.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-navy-900/15 px-4 py-6 text-sm text-navy-900/50">
+      <p className="rounded-2xl border border-dashed border-bronze-600/80 px-4 py-6 text-sm text-parchment-400">
         Nenhum barbeiro ativo. Cadastre um barbeiro para começar.
       </p>
     );
@@ -227,19 +227,19 @@ function DayView({
         return (
           <section
             key={column.id}
-            className="min-w-[280px] flex-1 rounded-2xl border border-navy-900/10 bg-white"
+            className="min-w-[280px] flex-1 rounded-2xl border border-bronze-700/70 bg-ink-900"
             aria-label={`Agenda de ${column.name}`}
           >
-            <header className="flex items-center justify-between border-b border-navy-900/10 px-4 py-3">
-              <h2 className="font-semibold text-navy-900">{column.name}</h2>
-              <span className="text-xs text-navy-900/50">
+            <header className="flex items-center justify-between border-b border-bronze-700/70 px-4 py-3">
+              <h2 className="font-semibold text-parchment-100">{column.name}</h2>
+              <span className="text-xs text-parchment-400">
                 {appointments.length}
               </span>
             </header>
 
             <div className="space-y-2 p-3">
               {appointments.length === 0 && blocks.length === 0 ? (
-                <p className="px-1 py-4 text-sm text-navy-900/45">
+                <p className="px-1 py-4 text-sm text-parchment-400">
                   Dia livre.
                 </p>
               ) : null}
@@ -256,7 +256,7 @@ function DayView({
               {blocks.map((block) => (
                 <div
                   key={block.id}
-                  className="rounded-xl border border-dashed border-gold-500/50 bg-sand/50 px-3 py-2 text-xs text-navy-900/70"
+                  className="rounded-xl border border-dashed border-gold/60 bg-bronze-600/10 px-3 py-2 text-xs text-parchment-400"
                 >
                   <p className="font-semibold">Bloqueado · {block.reason}</p>
                   <p>
@@ -287,11 +287,11 @@ function WeekView({
       {days.map((day) => (
         <section
           key={day.date}
-          className="rounded-2xl border border-navy-900/10 bg-white p-4"
+          className="rounded-2xl border border-bronze-700/70 bg-ink-900 p-4"
         >
           <header className="flex items-start justify-between gap-2">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-gold-600">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gold">
                 {formatInTimeZone(
                   new Date(`${day.date}T12:00:00Z`),
                   timezone,
@@ -299,7 +299,7 @@ function WeekView({
                   { locale: ptBR },
                 )}
               </p>
-              <h2 className="font-display text-xl text-navy-900">
+              <h2 className="font-display text-xl text-parchment-100">
                 {formatInTimeZone(
                   new Date(`${day.date}T12:00:00Z`),
                   timezone,
@@ -309,34 +309,34 @@ function WeekView({
             </div>
             <Link
               href={`/admin/agenda?date=${day.date}&view=day`}
-              className="text-xs font-semibold text-gold-600 underline"
+              className="text-xs font-semibold text-gold underline"
             >
               abrir dia
             </Link>
           </header>
 
           {day.appointments.length === 0 ? (
-            <p className="mt-3 text-sm text-navy-900/45">Sem agendamentos.</p>
+            <p className="mt-3 text-sm text-parchment-400">Sem agendamentos.</p>
           ) : (
             <ul className="mt-3 space-y-2">
               {day.appointments.map((appointment) => (
                 <li key={appointment.id} className="text-sm">
-                  <span className="font-semibold text-navy-900">
+                  <span className="font-semibold text-parchment-100">
                     {formatInTimeZone(
                       appointment.startsAt,
                       timezone,
                       "HH:mm",
                     )}
                   </span>{" "}
-                  <span className="text-navy-900/70">
+                  <span className="text-parchment-400">
                     {appointment.clientName}
                   </span>
                   {showBarber ? (
-                    <span className="block text-xs text-navy-900/45">
+                    <span className="block text-xs text-parchment-400">
                       {appointment.barberName} · {appointment.serviceName}
                     </span>
                   ) : (
-                    <span className="block text-xs text-navy-900/45">
+                    <span className="block text-xs text-parchment-400">
                       {appointment.serviceName}
                     </span>
                   )}
@@ -346,7 +346,7 @@ function WeekView({
           )}
 
           {day.blocks.length > 0 ? (
-            <p className="mt-3 text-xs text-navy-900/45">
+            <p className="mt-3 text-xs text-parchment-400">
               {day.blocks.length} bloqueio(s)
             </p>
           ) : null}
@@ -366,22 +366,22 @@ function AppointmentCard({
   timezone: string;
 }) {
   return (
-    <article className="rounded-xl border border-navy-900/10 px-3 py-2">
+    <article className="rounded-xl border border-bronze-700/70 px-3 py-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-semibold text-navy-900">
+        <span className="text-sm font-semibold text-parchment-100">
           {formatInTimeZone(appointment.startsAt, timezone, "HH:mm")}–
           {formatInTimeZone(appointment.endsAt, timezone, "HH:mm")}
         </span>
         <StatusBadge status={appointment.status} />
       </div>
-      <p className="mt-1 text-sm font-medium text-navy-900">
+      <p className="mt-1 text-sm font-medium text-parchment-100">
         {appointment.clientName}
       </p>
-      <p className="text-xs text-navy-900/55">
+      <p className="text-xs text-parchment-400">
         {appointment.serviceName} · {appointment.durationMin} min
         {showBarber ? ` · ${appointment.barberName}` : ""}
       </p>
-      <p className="text-xs text-navy-900/45">
+      <p className="text-xs text-parchment-400">
         {appointment.source === "PUBLIC" ? "Site" : "Balcão"}
         {appointment.coveredByPlan ? " · Plano" : ""}
       </p>

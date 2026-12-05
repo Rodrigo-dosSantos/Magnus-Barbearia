@@ -68,7 +68,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
             id="slotGridMinutes"
             name="slotGridMinutes"
             defaultValue={settings.slotGridMinutes}
-            className="h-12 w-full rounded-xl border border-navy-900/15 bg-white px-4 text-base focus-visible:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/40"
+            className="h-12 w-full rounded-xl border border-bronze-600/80 bg-ink-950 px-4 text-base focus-visible:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <option value={15}>15 minutos</option>
             <option value={30}>30 minutos</option>
@@ -134,7 +134,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
         </p>
       ) : null}
       {state.success ? (
-        <p role="status" className="rounded-lg bg-green-500/15 px-3 py-2 text-sm text-green-600">
+        <p role="status" className="rounded-lg bg-gold/20 px-3 py-2 text-sm text-gold">
           {state.success}
         </p>
       ) : null}

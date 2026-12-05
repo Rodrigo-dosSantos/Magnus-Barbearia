@@ -7,17 +7,17 @@ import { PoleStripe } from "./pole-stripe";
 
 export function SiteFooter({ settings }: { settings: Settings }) {
   return (
-    <footer className="bg-navy-900 text-gold-100/70">
+    <footer className="bg-ink-900 text-parchment-400">
       <div className="mx-auto max-w-6xl px-5 py-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
             <div className="flex items-center gap-3">
-              <CrownMark className="h-10 w-10 text-gold-500" />
+              <CrownMark className="h-10 w-10 text-gold" />
               <div>
-                <p className="font-display text-xl tracking-[0.08em] text-gold-500">
+                <p className="font-display text-xl tracking-[0.08em] text-gold">
                   MAGNUS
                 </p>
-                <p className="text-[9px] font-semibold uppercase tracking-[0.4em] text-gold-100/75">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.4em] text-parchment-400">
                   Barbearia
                 </p>
               </div>
@@ -28,7 +28,7 @@ export function SiteFooter({ settings }: { settings: Settings }) {
             <p className="mt-2 text-sm">
               <a
                 href={`tel:${settings.shopWhatsappE164}`}
-                className="underline decoration-gold-500/40 underline-offset-4 hover:text-gold-500"
+                className="underline decoration-gold/60 underline-offset-4 hover:text-gold"
               >
                 {formatPhoneBR(settings.shopWhatsappE164)}
               </a>
@@ -44,7 +44,7 @@ export function SiteFooter({ settings }: { settings: Settings }) {
               href={settings.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-gold-500"
+              className="hover:text-gold"
             >
               Instagram
             </a>
@@ -55,17 +55,17 @@ export function SiteFooter({ settings }: { settings: Settings }) {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-gold-500"
+              className="hover:text-gold"
             >
               WhatsApp
             </a>
-            <Link href="/login" className="hover:text-gold-500">
+            <Link href="/login" className="hover:text-gold">
               Área da equipe
             </Link>
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-gold-500/20 pt-4 text-xs text-gold-100/75 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-gold/50 pt-4 text-xs text-parchment-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Magnus Barbearia</p>
           <p>Caxias do Sul — RS</p>
         </div>

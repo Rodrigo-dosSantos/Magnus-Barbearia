@@ -33,7 +33,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" className={`${cinzel.variable} ${inter.variable}`}>
-      <body className="bg-cream font-sans text-navy-900 antialiased">
+      <body className="bg-ink-950 font-sans text-parchment-100 antialiased">
         {children}
       </body>
     </html>

@@ -9,7 +9,7 @@ import { blockFormAction, type AgendaFormState } from "@/app/(admin)/admin/agend
 const initialState: AgendaFormState = {};
 
 const selectClass =
-  "h-12 w-full rounded-xl border border-navy-900/15 bg-white px-3 text-base focus-visible:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/40";
+  "h-12 w-full rounded-xl border border-bronze-600/80 bg-ink-950 px-3 text-base focus-visible:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
 
 export function BlockForm({
   options,
@@ -32,7 +32,7 @@ export function BlockForm({
   return (
     <form action={formAction} className="grid gap-3 sm:grid-cols-2">
       <div className="space-y-1">
-        <label htmlFor="block-barber" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="block-barber" className="text-xs font-medium text-parchment-400">
           Barbeiro
         </label>
         <select
@@ -51,28 +51,28 @@ export function BlockForm({
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="block-date" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="block-date" className="text-xs font-medium text-parchment-400">
           Data
         </label>
         <Input id="block-date" name="date" type="date" defaultValue={defaultDate} required />
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="block-start" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="block-start" className="text-xs font-medium text-parchment-400">
           Início
         </label>
         <Input id="block-start" name="startsAt" type="time" defaultValue="12:00" required />
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="block-end" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="block-end" className="text-xs font-medium text-parchment-400">
           Fim
         </label>
         <Input id="block-end" name="endsAt" type="time" defaultValue="13:00" required />
       </div>
 
       <div className="space-y-1 sm:col-span-2">
-        <label htmlFor="block-reason" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="block-reason" className="text-xs font-medium text-parchment-400">
           Motivo
         </label>
         <Input id="block-reason" name="reason" placeholder="Almoço, folga, médico…" required minLength={2} />
@@ -84,7 +84,7 @@ export function BlockForm({
         </p>
       ) : null}
       {state.success ? (
-        <p role="status" className="rounded-lg bg-green-500/15 px-3 py-2 text-sm text-green-600 sm:col-span-2">
+        <p role="status" className="rounded-lg bg-gold/20 px-3 py-2 text-sm text-gold sm:col-span-2">
           {state.success}
         </p>
       ) : null}

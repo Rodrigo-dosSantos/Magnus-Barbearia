@@ -32,18 +32,18 @@ export default async function ServicesPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
           Catálogo
         </p>
-        <h1 className="mt-1 font-display text-3xl text-navy-900">Serviços</h1>
-        <p className="mt-2 text-navy-900/60">
+        <h1 className="mt-1 font-display text-3xl text-parchment-100">Serviços</h1>
+        <p className="mt-2 text-parchment-400">
           Preços, duração e custo no plano. Serviços não são excluídos — apenas
           desativados, para preservar o histórico.
         </p>
       </header>
 
-      <details className="rounded-2xl border border-navy-900/10 bg-white p-4" open>
-        <summary className="cursor-pointer font-semibold text-navy-900">
+      <details className="rounded-2xl border border-bronze-700/70 bg-ink-900 p-4" open>
+        <summary className="cursor-pointer font-semibold text-parchment-100">
           Novo serviço
         </summary>
         <div className="mt-4">
@@ -52,7 +52,7 @@ export default async function ServicesPage() {
       </details>
 
       {list.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-navy-900/15 px-4 py-6 text-sm text-navy-900/50">
+        <p className="rounded-2xl border border-dashed border-bronze-600/80 px-4 py-6 text-sm text-parchment-400">
           Nenhum serviço cadastrado. O agendamento público fica desativado até
           o primeiro serviço ativo.
         </p>
@@ -68,22 +68,22 @@ export default async function ServicesPage() {
             return (
               <li
                 key={service.id}
-                className="rounded-2xl border border-navy-900/10 bg-white p-4"
+                className="rounded-2xl border border-bronze-700/70 bg-ink-900 p-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="font-semibold text-navy-900">
+                      <h2 className="font-semibold text-parchment-100">
                         {service.name}
                       </h2>
-                      <Badge tone={service.kind === "COMBO" ? "gold" : "neutral"}>
+                      <Badge tone={service.kind === "COMBO" ? "accent" : "neutral"}>
                         {service.kind === "COMBO" ? "Combo" : "Individual"}
                       </Badge>
-                      <Badge tone={row.active ? "green" : "neutral"}>
+                      <Badge tone={row.active ? "solid" : "neutral"}>
                         {row.active ? "Ativo" : "Inativo"}
                       </Badge>
                     </div>
-                    <p className="mt-1 text-sm text-navy-900/60">
+                    <p className="mt-1 text-sm text-parchment-400">
                       {formatPrice(service.priceCents)} ·{" "}
                       {service.durationMin} min · {service.planUsageCost} uso(s)
                       no plano
@@ -102,7 +102,7 @@ export default async function ServicesPage() {
                       className={`rounded-full px-4 py-2 text-xs font-semibold ${
                         row.active
                           ? "bg-danger/10 text-danger"
-                          : "bg-green-500/15 text-green-600"
+                          : "bg-gold/20 text-gold"
                       }`}
                     >
                       {row.active ? "Desativar" : "Ativar"}
@@ -111,7 +111,7 @@ export default async function ServicesPage() {
                 </div>
 
                 <details className="mt-3">
-                  <summary className="cursor-pointer text-sm font-semibold text-gold-600">
+                  <summary className="cursor-pointer text-sm font-semibold text-gold">
                     Editar
                   </summary>
                   <div className="mt-3">

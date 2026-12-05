@@ -59,12 +59,12 @@ export function HoursForm({ hours }: { hours: BusinessHour[] }) {
         {rows.map((row, index) => (
           <div
             key={`${index}-${row.weekday}`}
-            className="grid gap-2 rounded-xl border border-navy-900/10 bg-white p-3 sm:grid-cols-[1.2fr_1fr_1fr_auto] sm:items-end"
+            className="grid gap-2 rounded-xl border border-bronze-700/70 bg-ink-950 p-3 sm:grid-cols-[1.2fr_1fr_1fr_auto] sm:items-end"
           >
             <div className="space-y-1">
               <label
                 htmlFor={`weekday-${index}`}
-                className="text-xs font-medium text-navy-900/60"
+                className="text-xs font-medium text-parchment-400"
               >
                 Dia
               </label>
@@ -74,7 +74,7 @@ export function HoursForm({ hours }: { hours: BusinessHour[] }) {
                 onChange={(event) =>
                   updateRow(index, { weekday: Number(event.target.value) })
                 }
-                className="h-12 w-full rounded-xl border border-navy-900/15 bg-white px-3 text-base focus-visible:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/40"
+                className="h-12 w-full rounded-xl border border-bronze-600/80 bg-ink-950 px-3 text-base focus-visible:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 {weekdays.map((label, value) => (
                   <option key={label} value={value}>
@@ -87,7 +87,7 @@ export function HoursForm({ hours }: { hours: BusinessHour[] }) {
             <div className="space-y-1">
               <label
                 htmlFor={`opens-${index}`}
-                className="text-xs font-medium text-navy-900/60"
+                className="text-xs font-medium text-parchment-400"
               >
                 Abre
               </label>
@@ -105,7 +105,7 @@ export function HoursForm({ hours }: { hours: BusinessHour[] }) {
             <div className="space-y-1">
               <label
                 htmlFor={`closes-${index}`}
-                className="text-xs font-medium text-navy-900/60"
+                className="text-xs font-medium text-parchment-400"
               >
                 Fecha
               </label>
@@ -154,7 +154,7 @@ export function HoursForm({ hours }: { hours: BusinessHour[] }) {
         </p>
       ) : null}
       {state.success ? (
-        <p role="status" className="rounded-lg bg-green-500/15 px-3 py-2 text-sm text-green-600">
+        <p role="status" className="rounded-lg bg-gold/20 px-3 py-2 text-sm text-gold">
           {state.success}
         </p>
       ) : null}

@@ -2,10 +2,10 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const tones = {
-  gold: "bg-gold-100 text-navy-900 ring-gold-500/40",
-  green: "bg-green-500/15 text-green-600 ring-green-500/40",
-  navy: "bg-navy-900 text-gold-500 ring-navy-900/20",
-  neutral: "bg-white text-navy-900/70 ring-navy-900/15",
+  accent: "bg-gold/15 text-gold ring-gold",
+  solid: "bg-gold text-ink-950 ring-gold",
+  muted: "bg-ink-900 text-parchment-100 ring-bronze-600",
+  neutral: "bg-ink-900 text-parchment-400 ring-bronze-600/80",
 } as const;
 
 export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {

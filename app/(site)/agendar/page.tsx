@@ -37,23 +37,23 @@ export default async function BookingPage() {
 
     return (
       <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-center justify-center gap-4 px-6 py-16 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
           Magnus Barbearia
         </p>
-        <h1 className="font-display text-4xl text-navy-900">
+        <h1 className="font-display text-4xl text-parchment-100">
           Agenda em configuração
         </h1>
-        <p className="max-w-md text-navy-900/60">
+        <p className="max-w-md text-parchment-400">
           Estamos ajustando os serviços do agendamento online. Enquanto isso,
           fale com a gente no WhatsApp para marcar seu horário.
         </p>
         <a
           href={whatsappUrl}
-          className="inline-flex h-12 items-center justify-center rounded-full bg-green-gradient px-6 font-semibold text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+          className="inline-flex h-12 items-center justify-center rounded-full bg-gold-gradient px-6 font-semibold text-ink-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           Falar no WhatsApp
         </a>
-        <Link href="/" className="text-sm text-navy-900/60 underline">
+        <Link href="/" className="text-sm text-parchment-400 underline">
           Voltar ao início
         </Link>
       </main>
@@ -83,15 +83,15 @@ export default async function BookingPage() {
   );
 
   return (
-    <main className="min-h-dvh bg-cream px-4 py-8 sm:px-6">
+    <main className="min-h-dvh bg-ink-950 px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-2xl">
-        <Link href="/" className="text-sm text-navy-900/60 underline">
+        <Link href="/" className="text-sm text-parchment-400 underline">
           ← Magnus Barbearia
         </Link>
-        <h1 className="mt-4 font-display text-4xl text-navy-900">
+        <h1 className="mt-4 font-display text-4xl text-parchment-100">
           Agendar horário
         </h1>
-        <p className="mt-2 text-navy-900/60">
+        <p className="mt-2 text-parchment-400">
           Escolha o serviço, o barbeiro e o melhor horário para você.
         </p>
         <div className="mt-8">

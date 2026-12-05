@@ -35,7 +35,7 @@ export function PlanForm({
       {plan ? <input type="hidden" name="id" value={plan.id} /> : null}
 
       <div className="space-y-1 sm:col-span-2">
-        <label htmlFor={`plan-name-${prefix}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`plan-name-${prefix}`} className="text-xs font-medium text-parchment-400">
           Nome do plano
         </label>
         <Input
@@ -48,7 +48,7 @@ export function PlanForm({
       </div>
 
       <div className="space-y-1 sm:col-span-2">
-        <label htmlFor={`plan-description-${prefix}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`plan-description-${prefix}`} className="text-xs font-medium text-parchment-400">
           Descrição (opcional)
         </label>
         <Input
@@ -60,7 +60,7 @@ export function PlanForm({
       </div>
 
       <div className="space-y-1">
-        <label htmlFor={`plan-price-${prefix}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`plan-price-${prefix}`} className="text-xs font-medium text-parchment-400">
           Preço mensal (R$)
         </label>
         <Input
@@ -75,7 +75,7 @@ export function PlanForm({
       </div>
 
       <div className="space-y-1">
-        <label htmlFor={`plan-quota-${prefix}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`plan-quota-${prefix}`} className="text-xs font-medium text-parchment-400">
           Usos por ciclo
         </label>
         <Input
@@ -90,7 +90,7 @@ export function PlanForm({
       </div>
 
       <div className="space-y-1">
-        <label htmlFor={`plan-cycle-${prefix}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`plan-cycle-${prefix}`} className="text-xs font-medium text-parchment-400">
           Duração do ciclo (dias)
         </label>
         <Input
@@ -105,11 +105,11 @@ export function PlanForm({
       </div>
 
       <fieldset className="space-y-2 sm:col-span-2">
-        <legend className="text-xs font-medium text-navy-900/60">
+        <legend className="text-xs font-medium text-parchment-400">
           Serviços cobertos
         </legend>
         {services.length === 0 ? (
-          <p className="text-sm text-navy-900/50">
+          <p className="text-sm text-parchment-400">
             Cadastre serviços antes de montar o plano.
           </p>
         ) : (
@@ -117,14 +117,14 @@ export function PlanForm({
             {services.map((service) => (
               <label
                 key={service.id}
-                className="flex min-h-11 items-center gap-2 rounded-xl border border-navy-900/10 bg-cream px-3 py-2 text-sm text-navy-900"
+                className="flex min-h-11 items-center gap-2 rounded-xl border border-bronze-700/70 bg-ink-950 px-3 py-2 text-sm text-parchment-100"
               >
                 <input
                   type="checkbox"
                   name="serviceIds"
                   value={service.id}
                   defaultChecked={plan?.serviceIds.includes(service.id)}
-                  className="size-4 accent-[#D2A959]"
+                  className="size-4 accent-gold"
                 />
                 {service.name}
               </label>
@@ -139,7 +139,7 @@ export function PlanForm({
         </p>
       ) : null}
       {state.success ? (
-        <p role="status" className="rounded-lg bg-green-500/15 px-3 py-2 text-sm text-green-600 sm:col-span-2">
+        <p role="status" className="rounded-lg bg-gold/20 px-3 py-2 text-sm text-gold sm:col-span-2">
           {state.success}
         </p>
       ) : null}

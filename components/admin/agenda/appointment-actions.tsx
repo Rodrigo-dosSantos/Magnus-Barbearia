@@ -10,7 +10,7 @@ import {
 import type { AppointmentStatus } from "@/db/schema";
 
 const buttonClass =
-  "rounded-lg px-3 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 disabled:opacity-50";
+  "rounded-lg px-3 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:opacity-50";
 
 export function AppointmentActions({
   id,
@@ -54,7 +54,7 @@ export function AppointmentActions({
               type="button"
               disabled={pending}
               onClick={() => run(() => confirmAppointment(id))}
-              className={`${buttonClass} bg-green-gradient text-navy-900`}
+              className={`${buttonClass} bg-gold-gradient text-ink-950`}
             >
               Confirmar
             </button>
@@ -75,7 +75,7 @@ export function AppointmentActions({
               type="button"
               disabled={pending}
               onClick={() => run(() => completeAppointment(id))}
-              className={`${buttonClass} bg-navy-900 text-gold-500`}
+              className={`${buttonClass} border border-gold/40 bg-ink-900 text-gold`}
             >
               Concluir
             </button>
@@ -83,7 +83,7 @@ export function AppointmentActions({
               type="button"
               disabled={pending}
               onClick={() => run(() => markNoShow(id))}
-              className={`${buttonClass} bg-gold-100 text-navy-900`}
+              className={`${buttonClass} bg-gold/10 text-parchment-100`}
             >
               Não veio
             </button>
@@ -113,11 +113,11 @@ export function AppointmentActions({
             onClick={() =>
               run(() => confirmAppointment(id, { overrideCoverage: true }))
             }
-            className={`${buttonClass} bg-navy-900 text-gold-500`}
+            className={`${buttonClass} border border-gold/40 bg-ink-900 text-gold`}
           >
             Confirmar como avulso
           </button>
-          <p className="text-[11px] leading-relaxed text-navy-900/60">
+          <p className="text-[11px] leading-relaxed text-parchment-400">
             O atendimento será confirmado sem consumir a cota do plano.
           </p>
         </div>

@@ -19,7 +19,7 @@ export type ServiceFormValue = {
 const initialState: CatalogFormState = {};
 
 const selectClass =
-  "h-12 w-full rounded-xl border border-navy-900/15 bg-white px-3 text-base focus-visible:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/40";
+  "h-12 w-full rounded-xl border border-bronze-600/80 bg-ink-950 px-3 text-base focus-visible:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
 
 export function ServiceForm({ service }: { service?: ServiceFormValue }) {
   const [state, formAction, pending] = useActionState(
@@ -32,7 +32,7 @@ export function ServiceForm({ service }: { service?: ServiceFormValue }) {
       {service ? <input type="hidden" name="id" value={service.id} /> : null}
 
       <div className="space-y-1 sm:col-span-2">
-        <label htmlFor={`service-name-${service?.id ?? "new"}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`service-name-${service?.id ?? "new"}`} className="text-xs font-medium text-parchment-400">
           Nome
         </label>
         <Input
@@ -45,7 +45,7 @@ export function ServiceForm({ service }: { service?: ServiceFormValue }) {
       </div>
 
       <div className="space-y-1 sm:col-span-2">
-        <label htmlFor={`service-description-${service?.id ?? "new"}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`service-description-${service?.id ?? "new"}`} className="text-xs font-medium text-parchment-400">
           Descrição (opcional)
         </label>
         <textarea
@@ -54,12 +54,12 @@ export function ServiceForm({ service }: { service?: ServiceFormValue }) {
           defaultValue={service?.description ?? ""}
           maxLength={500}
           rows={2}
-          className="w-full rounded-xl border border-navy-900/15 bg-white px-4 py-3 text-base focus-visible:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/40"
+          className="w-full rounded-xl border border-bronze-600/80 bg-ink-950 px-4 py-3 text-base focus-visible:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         />
       </div>
 
       <div className="space-y-1">
-        <label htmlFor={`service-price-${service?.id ?? "new"}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`service-price-${service?.id ?? "new"}`} className="text-xs font-medium text-parchment-400">
           Preço (R$)
         </label>
         <Input
@@ -74,7 +74,7 @@ export function ServiceForm({ service }: { service?: ServiceFormValue }) {
       </div>
 
       <div className="space-y-1">
-        <label htmlFor={`service-duration-${service?.id ?? "new"}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`service-duration-${service?.id ?? "new"}`} className="text-xs font-medium text-parchment-400">
           Duração (min)
         </label>
         <Input
@@ -90,7 +90,7 @@ export function ServiceForm({ service }: { service?: ServiceFormValue }) {
       </div>
 
       <div className="space-y-1">
-        <label htmlFor={`service-kind-${service?.id ?? "new"}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`service-kind-${service?.id ?? "new"}`} className="text-xs font-medium text-parchment-400">
           Tipo
         </label>
         <select
@@ -105,7 +105,7 @@ export function ServiceForm({ service }: { service?: ServiceFormValue }) {
       </div>
 
       <div className="space-y-1">
-        <label htmlFor={`service-usage-${service?.id ?? "new"}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`service-usage-${service?.id ?? "new"}`} className="text-xs font-medium text-parchment-400">
           Usos do plano
         </label>
         <Input
@@ -120,7 +120,7 @@ export function ServiceForm({ service }: { service?: ServiceFormValue }) {
       </div>
 
       <div className="space-y-1">
-        <label htmlFor={`service-order-${service?.id ?? "new"}`} className="text-xs font-medium text-navy-900/60">
+        <label htmlFor={`service-order-${service?.id ?? "new"}`} className="text-xs font-medium text-parchment-400">
           Ordem
         </label>
         <Input
@@ -139,7 +139,7 @@ export function ServiceForm({ service }: { service?: ServiceFormValue }) {
         </p>
       ) : null}
       {state.success ? (
-        <p role="status" className="rounded-lg bg-green-500/15 px-3 py-2 text-sm text-green-600 sm:col-span-2">
+        <p role="status" className="rounded-lg bg-gold/20 px-3 py-2 text-sm text-gold sm:col-span-2">
           {state.success}
         </p>
       ) : null}

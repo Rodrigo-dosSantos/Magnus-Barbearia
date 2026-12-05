@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-gold-500: #d2a959;
-  --color-gold-600: #c69a4f;
-  --color-gold-100: #f7eedc;
-  --color-gold-700: #7a5a1e;
-  --color-cream: #fbf6ec;
-  --color-sand: #f3e7cf;
-  --color-navy-900: #0c2840;
-  --color-navy-800: #123552;
-  --color-green-500: #94c73e;
-  --color-green-600: #5aa540;
-  --color-danger: #b4472f;
+  /* Brand primitives — "Paleta de cores.md" */
+  --color-ink-950: #000000; /* 26% */
+  --color-ink-900: #040200; /* 50% */
+  --color-bronze-700: #5e492b; /* 3% */
+  --color-bronze-600: #654421; /* 8% */
+  --color-gold: #ae7c3b; /* 13% */
+
+  /* Foreground ramp — warm neutrals derived from #ae7c3b */
+  --color-parchment-50: #f8f2e6;
+  --color-parchment-100: #ece0cc;
+  --color-parchment-300: #d3c1a0;
+  --color-parchment-400: #a8967a;
+  --color-parchment-600: #7b6b56;
+
+  --color-danger: #e08a6b;
 
   --font-display: var(--font-cinzel), ui-serif, Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -19,12 +23,19 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
+  }
+
+  /* O offset padrao do ring no v4 e branco; no tema escuro ele viraria um halo. */
+  *,
+  ::after,
+  ::before {
+    --tw-ring-offset-color: var(--color-ink-950);
   }
 
   ::selection {
-    background: var(--color-gold-500);
-    color: var(--color-navy-900);
+    background: var(--color-gold);
+    color: var(--color-ink-950);
   }
 
   body {
@@ -33,15 +44,11 @@
 }
 
 @utility bg-gold-gradient {
-  background-image: linear-gradient(135deg, #d2a959 0%, #c69a4f 100%);
+  background-image: linear-gradient(135deg, #ae7c3b 0%, #654421 100%);
 }
 
-@utility bg-green-gradient {
-  background-image: linear-gradient(135deg, #94c73e 0%, #5aa540 100%);
-}
-
-@utility bg-navy-gradient {
-  background-image: linear-gradient(160deg, #0c2840 0%, #071a2b 100%);
+@utility bg-ink-gradient {
+  background-image: linear-gradient(160deg, #000000 0%, #040200 100%);
 }
 
 @layer utilities {

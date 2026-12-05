@@ -19,57 +19,57 @@ export default async function ClientsPage({
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
           Base
         </p>
-        <h1 className="mt-1 font-display text-3xl text-navy-900">Clientes</h1>
-        <p className="mt-2 text-navy-900/60">
+        <h1 className="mt-1 font-display text-3xl text-parchment-100">Clientes</h1>
+        <p className="mt-2 text-parchment-400">
           {clients.length} cliente(s) — os 100 primeiros. A identidade é o
           WhatsApp.
         </p>
       </header>
 
-      <form className="flex flex-wrap items-end gap-3 rounded-2xl border border-navy-900/10 bg-white p-4">
+      <form className="flex flex-wrap items-end gap-3 rounded-2xl border border-bronze-700/70 bg-ink-900 p-4">
         <div className="min-w-48 flex-1 space-y-1">
-          <label htmlFor="q" className="text-xs font-medium text-navy-900/60">
+          <label htmlFor="q" className="text-xs font-medium text-parchment-400">
             Buscar por nome ou telefone
           </label>
           <input
             id="q"
             name="q"
             defaultValue={query}
-            className="h-12 w-full rounded-xl border border-navy-900/15 bg-white px-4 text-base focus-visible:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/40"
+            className="h-12 w-full rounded-xl border border-bronze-600/80 bg-ink-950 px-4 text-base focus-visible:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           />
         </div>
         <button
           type="submit"
-          className="h-12 rounded-full bg-navy-900 px-6 text-sm font-semibold text-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+          className="h-12 rounded-full border border-gold/40 bg-ink-900 px-6 text-sm font-semibold text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           Buscar
         </button>
       </form>
 
       {clients.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-navy-900/15 px-4 py-6 text-sm text-navy-900/50">
+        <p className="rounded-2xl border border-dashed border-bronze-600/80 px-4 py-6 text-sm text-parchment-400">
           Nenhum cliente encontrado.
         </p>
       ) : (
-        <ul className="divide-y divide-navy-900/10 rounded-2xl border border-navy-900/10 bg-white">
+        <ul className="divide-y divide-bronze-700/70 rounded-2xl border border-bronze-700/70 bg-ink-900">
           {clients.map((client) => (
             <li key={client.id}>
               <Link
                 href={`/admin/clientes/${client.id}`}
-                className="flex items-center justify-between gap-3 px-4 py-3 transition hover:bg-gold-100/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+                className="flex items-center justify-between gap-3 px-4 py-3 transition hover:bg-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 <span>
-                  <span className="block text-sm font-medium text-navy-900">
+                  <span className="block text-sm font-medium text-parchment-100">
                     {client.name}
                   </span>
-                  <span className="block text-xs text-navy-900/55">
+                  <span className="block text-xs text-parchment-400">
                     {formatPhoneBR(client.phoneE164)}
                   </span>
                 </span>
-                <span className="text-gold-600" aria-hidden="true">
+                <span className="text-gold" aria-hidden="true">
                   →
                 </span>
               </Link>

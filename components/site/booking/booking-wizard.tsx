@@ -191,15 +191,15 @@ export function BookingWizard({
             <span
               key={label}
               className={`h-1 w-10 rounded-full ${
-                index <= step ? "bg-gold-500" : "bg-navy-900/10"
+                index <= step ? "bg-gold" : "bg-ink-900/10"
               }`}
             />
           ))}
         </div>
-        <p className="mt-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold-600">
+        <p className="mt-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
           Passo {step + 1} de {steps.length}
         </p>
-        <h2 className="mt-1 font-display text-2xl text-navy-900">
+        <h2 className="mt-1 font-display text-2xl text-parchment-100">
           {stepTitle()}
         </h2>
       </div>
@@ -228,23 +228,23 @@ export function BookingWizard({
                 setError(null);
                 setStep(1);
               }}
-              className="flex w-full items-center justify-between gap-4 rounded-2xl border border-navy-900/10 bg-white px-5 py-4 text-left transition hover:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+              className="flex w-full items-center justify-between gap-4 rounded-2xl border border-bronze-700/70 bg-ink-900 px-5 py-4 text-left transition hover:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <span>
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-navy-900">
+                  <span className="font-semibold text-parchment-100">
                     {item.name}
                   </span>
-                  <Badge tone={item.kind === "COMBO" ? "gold" : "neutral"}>
+                  <Badge tone={item.kind === "COMBO" ? "accent" : "neutral"}>
                     {item.kind === "COMBO" ? "Combo" : "Individual"}
                   </Badge>
                 </span>
-                <span className="mt-1 block text-sm text-navy-900/60">
+                <span className="mt-1 block text-sm text-parchment-400">
                   {formatDuration(item.durationMin)} ·{" "}
                   {formatPrice(item.priceCents)}
                 </span>
               </span>
-              <span className="text-gold-600" aria-hidden="true">
+              <span className="text-gold" aria-hidden="true">
                 →
               </span>
             </button>
@@ -265,17 +265,17 @@ export function BookingWizard({
                 setError(null);
                 setStep(2);
               }}
-              className="flex w-full items-center justify-between gap-4 rounded-2xl border border-navy-900/10 bg-white px-5 py-4 text-left transition hover:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+              className="flex w-full items-center justify-between gap-4 rounded-2xl border border-bronze-700/70 bg-ink-900 px-5 py-4 text-left transition hover:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <span>
-                <span className="font-semibold text-navy-900">{item.name}</span>
+                <span className="font-semibold text-parchment-100">{item.name}</span>
                 {item.bio ? (
-                  <span className="mt-1 block text-sm text-navy-900/60">
+                  <span className="mt-1 block text-sm text-parchment-400">
                     {item.bio}
                   </span>
                 ) : null}
               </span>
-              <span className="text-gold-600" aria-hidden="true">
+              <span className="text-gold" aria-hidden="true">
                 →
               </span>
             </button>
@@ -302,18 +302,18 @@ export function BookingWizard({
                 setError(null);
               }}
             />
-            <p className="text-xs text-navy-900/50">
+            <p className="text-xs text-parchment-400">
               Agenda aberta por até {maxDate.split("-").reverse().join("/")}.
             </p>
           </div>
 
           <div aria-live="polite">
             {loadingSlots ? (
-              <p className="text-sm text-navy-900/60">Carregando horários…</p>
+              <p className="text-sm text-parchment-400">Carregando horários…</p>
             ) : null}
 
             {!loadingSlots && date && slots.length === 0 ? (
-              <p className="text-sm text-navy-900/60">
+              <p className="text-sm text-parchment-400">
                 Sem horários livres neste dia. Tente outra data.
               </p>
             ) : null}
@@ -338,7 +338,7 @@ export function BookingWizard({
                         setSelectedSlot(slot);
                         setStep(3);
                       }}
-                      className="h-12 rounded-xl border border-navy-900/10 bg-white text-sm font-semibold text-navy-900 transition hover:border-gold-500 hover:bg-gold-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+                      className="h-12 rounded-xl border border-bronze-700/70 bg-ink-950 text-sm font-semibold text-parchment-100 transition hover:border-gold hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                     >
                       {label}
                     </button>
@@ -349,7 +349,7 @@ export function BookingWizard({
           </div>
 
           {date ? (
-            <p className="text-sm text-navy-900/60">
+            <p className="text-sm text-parchment-400">
               {formatDateLabel(date)}
             </p>
           ) : null}
@@ -409,12 +409,12 @@ export function BookingWizard({
               onBlur={() => void checkCoverage()}
               required
             />
-            <p className="text-xs text-navy-900/50">
+            <p className="text-xs text-parchment-400">
               Usamos o WhatsApp para o barbeiro confirmar seu horário.
             </p>
 
             {checkingCoverage ? (
-              <p className="text-xs text-navy-900/50">Verificando plano…</p>
+              <p className="text-xs text-parchment-400">Verificando plano…</p>
             ) : null}
 
             {coverage?.isSubscriber ? (
@@ -422,8 +422,8 @@ export function BookingWizard({
                 role="status"
                 className={`rounded-xl px-4 py-3 text-sm ${
                   coverage.covered
-                    ? "bg-green-500/15 text-green-700"
-                    : "bg-gold-100 text-navy-900"
+                    ? "bg-gold/20 text-gold"
+                    : "bg-gold/10 text-parchment-100"
                 }`}
               >
                 {coverage.serviceCovered
@@ -444,7 +444,7 @@ export function BookingWizard({
 
       {step === 4 && service && barber && selectedSlot ? (
         <div className="space-y-4">
-          <dl className="divide-y divide-navy-900/10 rounded-2xl border border-navy-900/10 bg-white">
+          <dl className="divide-y divide-bronze-700/70 rounded-2xl border border-bronze-700/70 bg-ink-900">
             <Row label="Serviço" value={`${service.name} · ${formatPrice(service.priceCents)}`} />
             <Row label="Barbeiro" value={barber.name} />
             <Row
@@ -468,7 +468,7 @@ export function BookingWizard({
           </dl>
 
           {coverage?.serviceCovered && !coverage.covered ? (
-            <p className="rounded-xl bg-gold-100 px-4 py-3 text-sm text-navy-900">
+            <p className="rounded-xl bg-gold/10 px-4 py-3 text-sm text-parchment-100">
               Seu plano não tem usos disponíveis para este serviço. Fale com o
               barbeiro para renovar ou agendar avulso.
             </p>
@@ -490,7 +490,7 @@ export function BookingWizard({
             <BackButton onClick={() => setStep(3)} />
           </div>
 
-          <p className="text-xs text-navy-900/50">
+          <p className="text-xs text-parchment-400">
             A reserva fica aguardando a confirmação do barbeiro no WhatsApp.
           </p>
         </div>
@@ -510,8 +510,8 @@ function BackButton({ onClick }: { onClick: () => void }) {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between gap-4 px-5 py-3">
-      <dt className="text-sm text-navy-900/60">{label}</dt>
-      <dd className="text-right text-sm font-medium text-navy-900">{value}</dd>
+      <dt className="text-sm text-parchment-400">{label}</dt>
+      <dd className="text-right text-sm font-medium text-parchment-100">{value}</dd>
     </div>
   );
 }

@@ -9,7 +9,7 @@ import { manualFormAction, type AgendaFormState } from "@/app/(admin)/admin/agen
 const initialState: AgendaFormState = {};
 
 const selectClass =
-  "h-12 w-full rounded-xl border border-navy-900/15 bg-white px-3 text-base focus-visible:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/40";
+  "h-12 w-full rounded-xl border border-bronze-600/80 bg-ink-950 px-3 text-base focus-visible:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
 
 export function ManualBookingForm({
   options,
@@ -32,7 +32,7 @@ export function ManualBookingForm({
   return (
     <form action={formAction} className="grid gap-3 sm:grid-cols-2">
       <div className="space-y-1">
-        <label htmlFor="manual-barber" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="manual-barber" className="text-xs font-medium text-parchment-400">
           Barbeiro
         </label>
         <select
@@ -51,7 +51,7 @@ export function ManualBookingForm({
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="manual-service" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="manual-service" className="text-xs font-medium text-parchment-400">
           Serviço
         </label>
         <select
@@ -69,28 +69,28 @@ export function ManualBookingForm({
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="manual-date" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="manual-date" className="text-xs font-medium text-parchment-400">
           Data
         </label>
         <Input id="manual-date" name="date" type="date" defaultValue={defaultDate} required />
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="manual-time" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="manual-time" className="text-xs font-medium text-parchment-400">
           Horário
         </label>
         <Input id="manual-time" name="time" type="time" defaultValue="09:00" required />
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="manual-name" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="manual-name" className="text-xs font-medium text-parchment-400">
           Cliente
         </label>
         <Input id="manual-name" name="clientName" autoComplete="off" required minLength={2} />
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="manual-phone" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="manual-phone" className="text-xs font-medium text-parchment-400">
           WhatsApp
         </label>
         <Input
@@ -104,7 +104,7 @@ export function ManualBookingForm({
       </div>
 
       <div className="space-y-1 sm:col-span-2">
-        <label htmlFor="manual-notes" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="manual-notes" className="text-xs font-medium text-parchment-400">
           Observação (opcional)
         </label>
         <Input id="manual-notes" name="notes" maxLength={500} />
@@ -116,7 +116,7 @@ export function ManualBookingForm({
         </p>
       ) : null}
       {state.success ? (
-        <p role="status" className="rounded-lg bg-green-500/15 px-3 py-2 text-sm text-green-600 sm:col-span-2">
+        <p role="status" className="rounded-lg bg-gold/20 px-3 py-2 text-sm text-gold sm:col-span-2">
           {state.success}
         </p>
       ) : null}

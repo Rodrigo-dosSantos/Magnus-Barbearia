@@ -14,7 +14,7 @@ const photos = [
 
 export function Gallery({ instagramUrl }: { instagramUrl: string }) {
   return (
-    <section className="bg-cream pb-16 sm:pb-20">
+    <section className="bg-ink-950 pb-16 sm:pb-20">
       <div className="mx-auto max-w-6xl px-5">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
@@ -26,7 +26,7 @@ export function Gallery({ instagramUrl }: { instagramUrl: string }) {
             href={instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center justify-center rounded-full border border-gold-500/40 px-6 text-sm font-semibold text-gold-700 transition hover:bg-gold-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+            className="inline-flex h-12 items-center justify-center rounded-full border border-gold/60 px-6 text-sm font-semibold text-gold transition hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             Ver no Instagram
           </a>
@@ -36,7 +36,7 @@ export function Gallery({ instagramUrl }: { instagramUrl: string }) {
           {photos.map((photo) => (
             <figure
               key={photo.src}
-              className="relative overflow-hidden rounded-2xl border border-gold-500/25"
+              className="relative overflow-hidden rounded-2xl border border-gold/40"
             >
               <Image
                 src={photo.src}

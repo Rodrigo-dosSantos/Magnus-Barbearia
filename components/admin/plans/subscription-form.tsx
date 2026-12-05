@@ -26,7 +26,7 @@ export function SubscriptionForm({
 
   if (plans.length === 0) {
     return (
-      <p className="text-sm text-navy-900/50">
+      <p className="text-sm text-parchment-400">
         Nenhum plano ativo cadastrado. Crie um plano na área Planos.
       </p>
     );
@@ -37,14 +37,14 @@ export function SubscriptionForm({
       <input type="hidden" name="clientId" value={clientId} />
 
       <div className="space-y-1">
-        <label htmlFor="subscription-plan" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="subscription-plan" className="text-xs font-medium text-parchment-400">
           Plano
         </label>
         <select
           id="subscription-plan"
           name="planId"
           required
-          className="h-12 w-full rounded-xl border border-navy-900/15 bg-white px-3 text-base focus-visible:border-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/40"
+          className="h-12 w-full rounded-xl border border-bronze-600/80 bg-ink-950 px-3 text-base focus-visible:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           {plans.map((plan) => (
             <option key={plan.id} value={plan.id}>
@@ -55,7 +55,7 @@ export function SubscriptionForm({
       </div>
 
       <div className="space-y-1">
-        <label htmlFor="subscription-start" className="text-xs font-medium text-navy-900/60">
+        <label htmlFor="subscription-start" className="text-xs font-medium text-parchment-400">
           Início
         </label>
         <Input
@@ -73,7 +73,7 @@ export function SubscriptionForm({
         </p>
       ) : null}
       {state.success ? (
-        <p role="status" className="rounded-lg bg-green-500/15 px-3 py-2 text-sm text-green-600 sm:col-span-2">
+        <p role="status" className="rounded-lg bg-gold/20 px-3 py-2 text-sm text-gold sm:col-span-2">
           {state.success}
         </p>
       ) : null}

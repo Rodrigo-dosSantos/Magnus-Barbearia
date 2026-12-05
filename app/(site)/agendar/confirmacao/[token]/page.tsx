@@ -91,22 +91,22 @@ export default async function ConfirmationPage({
   );
 
   return (
-    <main className="min-h-dvh bg-cream px-4 py-10 sm:px-6">
+    <main className="min-h-dvh bg-ink-950 px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-xl">
-        <Link href="/" className="text-sm text-navy-900/60 underline">
+        <Link href="/" className="text-sm text-parchment-400 underline">
           ← Magnus Barbearia
         </Link>
 
-        <div className="mt-6 rounded-3xl border border-navy-900/10 bg-white p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">
+        <div className="mt-6 rounded-3xl border border-bronze-700/70 bg-ink-900 p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
             Pedido enviado
           </p>
-          <h1 className="mt-2 font-display text-3xl text-navy-900">
+          <h1 className="mt-2 font-display text-3xl text-parchment-100">
             {expiredPending
               ? "Expirado"
               : statusLabels[appointment.status] ?? appointment.status}
           </h1>
-          <p className="mt-3 text-navy-900/60">
+          <p className="mt-3 text-parchment-400">
             {expiredPending
               ? "Esta reserva expirou e o horário voltou a ficar livre. Escolha um novo horário para reservar de novo."
               : isPending
@@ -117,7 +117,7 @@ export default async function ConfirmationPage({
           </p>
 
           {isPending && appointment.expiresAt ? (
-            <p className="mt-3 rounded-xl bg-gold-100 px-4 py-3 text-sm text-navy-900">
+            <p className="mt-3 rounded-xl bg-gold/10 px-4 py-3 text-sm text-parchment-100">
               A reserva expira em{" "}
               <ConfirmationCountdown
                 expiresAt={appointment.expiresAt.toISOString()}
@@ -126,7 +126,7 @@ export default async function ConfirmationPage({
             </p>
           ) : null}
 
-          <dl className="mt-6 divide-y divide-navy-900/10">
+          <dl className="mt-6 divide-y divide-bronze-700/70">
             <Row label="Código" value={code} />
             <Row label="Serviço" value={appointment.serviceName} />
             <Row label="Barbeiro" value={appointment.barberName} />
@@ -148,22 +148,22 @@ export default async function ConfirmationPage({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-14 w-full items-center justify-center rounded-full bg-green-gradient px-6 text-base font-semibold text-navy-900 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+                className="inline-flex h-14 w-full items-center justify-center rounded-full bg-gold-gradient px-6 text-base font-semibold text-ink-950 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 Enviar no WhatsApp
               </a>
-              <p className="text-xs text-navy-900/50">
+              <p className="text-xs text-parchment-400">
                 O botão abre a conversa com o barbeiro e a mensagem já vai
                 preenchida — basta apertar enviar.
               </p>
             </div>
           ) : null}
 
-          <details className="mt-6 rounded-xl border border-navy-900/10 bg-cream p-4">
-            <summary className="cursor-pointer text-sm font-semibold text-navy-900">
+          <details className="mt-6 rounded-xl border border-bronze-700/70 bg-ink-950 p-4">
+            <summary className="cursor-pointer text-sm font-semibold text-parchment-100">
               Ver mensagem que será enviada
             </summary>
-            <pre className="mt-3 whitespace-pre-wrap text-sm text-navy-900/80">
+            <pre className="mt-3 whitespace-pre-wrap text-sm text-parchment-400">
               {message}
             </pre>
           </details>
@@ -171,13 +171,13 @@ export default async function ConfirmationPage({
           <div className="mt-6 flex flex-wrap gap-4">
             <Link
               href="/agendar"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-navy-900 px-6 text-sm font-semibold text-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-gold/40 bg-ink-900 px-6 text-sm font-semibold text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               Fazer outra reserva
             </Link>
             <Link
               href="/"
-              className="inline-flex h-12 items-center justify-center rounded-full px-4 text-sm font-semibold text-navy-900/60 underline"
+              className="inline-flex h-12 items-center justify-center rounded-full px-4 text-sm font-semibold text-parchment-400 underline"
             >
               Voltar ao início
             </Link>
@@ -191,8 +191,8 @@ export default async function ConfirmationPage({
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between gap-4 py-3">
-      <dt className="text-sm text-navy-900/60">{label}</dt>
-      <dd className="text-right text-sm font-medium text-navy-900">{value}</dd>
+      <dt className="text-sm text-parchment-400">{label}</dt>
+      <dd className="text-right text-sm font-medium text-parchment-100">{value}</dd>
     </div>
   );
 }

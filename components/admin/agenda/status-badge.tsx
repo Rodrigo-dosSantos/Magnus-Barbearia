@@ -3,12 +3,12 @@ import type { AppointmentStatus } from "@/db/schema";
 
 const labels: Record<
   AppointmentStatus,
-  { label: string; tone: "gold" | "green" | "navy" | "neutral" }
+  { label: string; tone: "accent" | "solid" | "muted" | "neutral" }
 > = {
-  PENDING: { label: "Pendente", tone: "gold" },
-  CONFIRMED: { label: "Confirmado", tone: "green" },
+  PENDING: { label: "Pendente", tone: "accent" },
+  CONFIRMED: { label: "Confirmado", tone: "solid" },
   CANCELED: { label: "Cancelado", tone: "neutral" },
-  COMPLETED: { label: "Concluído", tone: "navy" },
+  COMPLETED: { label: "Concluído", tone: "muted" },
   NO_SHOW: { label: "Não veio", tone: "neutral" },
   EXPIRED: { label: "Expirado", tone: "neutral" },
 };

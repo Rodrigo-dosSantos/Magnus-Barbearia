@@ -8,8 +8,8 @@ export default async function AccountPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-navy-900">Minha conta</h1>
-      <p className="mt-2 text-navy-900/60">
+      <h1 className="font-display text-3xl text-parchment-100">Minha conta</h1>
+      <p className="mt-2 text-parchment-400">
         {user.name || user.email}. Ao alterar a senha, você será desconectado e
         entrará novamente com a senha nova.
       </p>

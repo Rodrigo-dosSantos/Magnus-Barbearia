@@ -29,18 +29,18 @@ export default async function PlansPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-600">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
           Assinaturas
         </p>
-        <h1 className="mt-1 font-display text-3xl text-navy-900">Planos</h1>
-        <p className="mt-2 text-navy-900/60">
+        <h1 className="mt-1 font-display text-3xl text-parchment-100">Planos</h1>
+        <p className="mt-2 text-parchment-400">
           O pagamento acontece fora do sistema. Aqui você define cota, ciclo e
           quais serviços o plano cobre.
         </p>
       </header>
 
-      <details className="rounded-2xl border border-navy-900/10 bg-white p-4" open>
-        <summary className="cursor-pointer font-semibold text-navy-900">
+      <details className="rounded-2xl border border-bronze-700/70 bg-ink-900 p-4" open>
+        <summary className="cursor-pointer font-semibold text-parchment-100">
           Novo plano
         </summary>
         <div className="mt-4">
@@ -49,7 +49,7 @@ export default async function PlansPage() {
       </details>
 
       {list.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-navy-900/15 px-4 py-6 text-sm text-navy-900/50">
+        <p className="rounded-2xl border border-dashed border-bronze-600/80 px-4 py-6 text-sm text-parchment-400">
           Nenhum plano cadastrado.
         </p>
       ) : (
@@ -68,23 +68,23 @@ export default async function PlansPage() {
             return (
               <li
                 key={plan.id}
-                className="rounded-2xl border border-navy-900/10 bg-white p-4"
+                className="rounded-2xl border border-bronze-700/70 bg-ink-900 p-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="font-semibold text-navy-900">
+                      <h2 className="font-semibold text-parchment-100">
                         {plan.name}
                       </h2>
-                      <Badge tone={plan.active ? "green" : "neutral"}>
+                      <Badge tone={plan.active ? "solid" : "neutral"}>
                         {plan.active ? "Ativo" : "Inativo"}
                       </Badge>
                     </div>
-                    <p className="mt-1 text-sm text-navy-900/60">
+                    <p className="mt-1 text-sm text-parchment-400">
                       {formatPrice(plan.priceCents)} · {plan.quota} usos a cada{" "}
                       {plan.cycleDays} dias
                     </p>
-                    <p className="mt-1 text-xs text-navy-900/45">
+                    <p className="mt-1 text-xs text-parchment-400">
                       {plan.services.length === 0
                         ? "Nenhum serviço coberto"
                         : plan.services
@@ -105,7 +105,7 @@ export default async function PlansPage() {
                       className={`rounded-full px-4 py-2 text-xs font-semibold ${
                         plan.active
                           ? "bg-danger/10 text-danger"
-                          : "bg-green-500/15 text-green-600"
+                          : "bg-gold/20 text-gold"
                       }`}
                     >
                       {plan.active ? "Desativar" : "Ativar"}
@@ -114,7 +114,7 @@ export default async function PlansPage() {
                 </div>
 
                 <details className="mt-3">
-                  <summary className="cursor-pointer text-sm font-semibold text-gold-600">
+                  <summary className="cursor-pointer text-sm font-semibold text-gold">
                     Editar
                   </summary>
                   <div className="mt-3">

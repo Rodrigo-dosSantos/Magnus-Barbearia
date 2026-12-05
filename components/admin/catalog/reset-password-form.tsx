@@ -37,17 +37,17 @@ export function ResetPasswordForm({
       ) : null}
 
       {state.tempPassword ? (
-        <div className="rounded-xl border border-gold-500/40 bg-gold-100 p-3">
-          <p className="text-xs font-semibold text-navy-900">
+        <div className="rounded-xl border border-gold/60 bg-gold/10 p-3">
+          <p className="text-xs font-semibold text-parchment-100">
             Nova senha temporária
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <code className="rounded-lg bg-white px-2 py-1 text-xs text-navy-900">
+            <code className="rounded-lg bg-ink-900 px-2 py-1 text-xs text-parchment-100">
               {state.tempPassword}
             </code>
             <CopyButton value={state.tempPassword} />
           </div>
-          <p className="mt-2 text-xs text-navy-900/60">
+          <p className="mt-2 text-xs text-parchment-400">
             Aparece uma única vez.
           </p>
         </div>

@@ -2,10 +2,10 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  primary: "bg-green-gradient text-navy-900 hover:brightness-105",
-  secondary: "bg-navy-900 text-gold-500 hover:bg-navy-800",
-  ghost: "bg-transparent text-navy-900 hover:bg-gold-100",
-  danger: "bg-danger text-white hover:brightness-110",
+  primary: "bg-gold-gradient text-ink-950 hover:brightness-105",
+  secondary: "border border-gold/40 bg-ink-900 text-gold hover:border-gold/70 hover:bg-ink-950",
+  ghost: "bg-transparent text-parchment-100 hover:bg-gold/10",
+  danger: "bg-danger text-ink-950 hover:brightness-110",
 } as const;
 
 const sizes = {
@@ -31,7 +31,7 @@ export function Button({
       type={type}
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
         "disabled:pointer-events-none disabled:opacity-50",
         variants[variant],
         sizes[size],

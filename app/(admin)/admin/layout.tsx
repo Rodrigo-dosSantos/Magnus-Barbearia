@@ -19,11 +19,11 @@ export default async function AdminLayout({
   const user = await requireSession();
 
   return (
-    <div className="min-h-dvh bg-cream lg:flex">
-      <aside className="bg-navy-gradient flex flex-col gap-8 px-6 py-8 text-gold-500 lg:w-64">
+    <div className="min-h-dvh bg-ink-950 lg:flex">
+      <aside className="bg-ink-gradient flex flex-col gap-8 px-6 py-8 text-gold lg:w-64 lg:border-r lg:border-gold/40">
         <div>
           <p className="font-display text-2xl">Magnus</p>
-          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-500/60">
+          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">
             Painel
           </p>
         </div>
@@ -35,25 +35,25 @@ export default async function AdminLayout({
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-gold-100/80 transition hover:bg-white/5 hover:text-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-parchment-400 transition hover:bg-bronze-600/25 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               {item.label}
             </Link>
           ))}
           <Link
             href="/admin/conta"
-            className="rounded-lg px-3 py-2 text-sm font-medium text-gold-100/80 transition hover:bg-white/5 hover:text-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-parchment-400 transition hover:bg-bronze-600/25 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             Minha conta
           </Link>
         </nav>
 
-        <div className="mt-auto space-y-3 text-xs text-gold-100/60">
+        <div className="mt-auto space-y-3 text-xs text-parchment-400">
           <p className="truncate">{user.name || user.email}</p>
           <form action={logoutAction}>
             <button
               type="submit"
-              className="rounded-lg px-3 py-2 text-left text-sm font-medium text-gold-100/80 transition hover:bg-white/5 hover:text-gold-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+              className="rounded-lg px-3 py-2 text-left text-sm font-medium text-parchment-400 transition hover:bg-bronze-600/25 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               Sair
             </button>
