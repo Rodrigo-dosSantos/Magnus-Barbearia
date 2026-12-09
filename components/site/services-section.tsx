@@ -17,7 +17,6 @@ export function ServicesSection({ services }: { services: PublicService[] }) {
         <SectionHeading
           eyebrow="Cardápio"
           title="Serviços"
-          description="Preço e duração reais, cadastrados pela barbearia. O horário é escolhido por você."
         />
         <Link
           href="/agendar"
