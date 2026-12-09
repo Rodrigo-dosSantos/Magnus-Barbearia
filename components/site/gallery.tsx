@@ -3,12 +3,16 @@ import { SectionHeading } from "./section-heading";
 
 const photos = [
   {
-    src: "/images/corte.jpg",
-    alt: "Barbeiro finalizando a barba de um cliente com tesoura",
+    src: "/images/WhatsApp Image 2026-11-30 at 18.35.12.jpeg",
+    alt: "Ambiente da Magnus Barbearia",
   },
   {
-    src: "/images/ferramentas.jpg",
-    alt: "Barbeiro cortando o cabelo de um cliente com máquina",
+    src: "/images/WhatsApp Image 2026-11-30 at 18.35.13 (1).jpeg",
+    alt: "Barbeiro em ação na Magnus Barbearia",
+  },
+  {
+    src: "/images/WhatsApp Image 2026-11-30 at 18.35.14.jpeg",
+    alt: "Detalhe do ambiente da Magnus Barbearia",
   },
 ];
 
