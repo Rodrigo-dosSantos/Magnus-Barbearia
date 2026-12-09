@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   },
   description:
     "Agende seu horário na Magnus Barbearia, em Caxias do Sul. Corte, barba e planos mensais.",
+  icons: {
+    icon: "/brand/monogram.svg",
+  },
 };
 
 export default function RootLayout({
