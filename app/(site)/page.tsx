@@ -1,4 +1,4 @@
-/import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Gallery } from "@/components/site/gallery";
 import { Hero } from "@/components/site/hero";
 import { LocationSection } from "@/components/site/location-section";
