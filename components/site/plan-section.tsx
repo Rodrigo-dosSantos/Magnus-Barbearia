@@ -31,7 +31,6 @@ export function PlanSection({
           <SectionHeading
             eyebrow="Assinatura"
             title="Plano mensal"
-            description="Atendimentos inclusos, pagamento na barbearia e horário marcado por você."
           />
           <CrownMark className="h-14 w-14 text-ink-950/70" />
         </div>
