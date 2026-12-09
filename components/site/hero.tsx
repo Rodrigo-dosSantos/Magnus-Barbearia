@@ -14,7 +14,7 @@ export function Hero({
   const street = addressLine.split("—")[0]?.trim() || addressLine;
 
   return (
-    <section className="relative overflow-hidden bg-ink-gradient">
+    <section className="relative overflow-hidden bg-gold">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-40"
@@ -36,7 +36,7 @@ export function Hero({
       <div className="relative mx-auto flex max-w-3xl flex-col items-center px-5 py-16 text-center sm:py-20">
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
           <PoleStripe className="h-2 w-24 rounded-full" />
-          <p className="text-center text-[10px] font-semibold uppercase tracking-[0.35em] text-gold">
+          <p className="text-center text-[10px] font-semibold uppercase tracking-[0.35em] text-ink-950">
             Caxias do Sul · Cidade Nova
           </p>
         </div>
@@ -44,9 +44,9 @@ export function Hero({
         <div className="relative mt-8 w-full max-w-[300px] sm:max-w-[340px]">
           <div
             aria-hidden="true"
-            className="absolute -inset-3 rounded-t-[10rem] border border-gold/40"
+            className="absolute -inset-3 rounded-t-[10rem] border border-ink-950/20"
           />
-          <div className="relative overflow-hidden rounded-t-[9rem] border border-gold/60 bg-ink-950">
+          <div className="relative overflow-hidden rounded-t-[9rem] border border-ink-950/20 bg-ink-950">
             <Image
               src="/images/logo.png"
               alt="Logo da Magnus Barbearia: águia coroada em dourado"
@@ -59,15 +59,15 @@ export function Hero({
           </div>
         </div>
 
-        <h1 className="mt-8 text-balance font-display text-4xl leading-[1.05] text-gold sm:text-5xl lg:text-6xl">
+        <h1 className="mt-8 text-balance font-display text-4xl leading-[1.05] text-ink-950 sm:text-5xl lg:text-6xl">
           Mais que um corte, sua identidade!
         </h1>
 
-        <p className="mt-8 text-balance font-display text-4xl leading-[1.05] text-gold sm:text-5xl lg:text-6xl">
+        <p className="mt-8 text-balance font-display text-4xl leading-[1.05] text-ink-950 sm:text-5xl lg:text-6xl">
           A cadeira reservada para você.
         </p>
 
-        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-parchment-400">
+        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink-950/70">
           Corte, barba e plano mensal na Magnus.
           <br />
           Escolha o seu horário.
@@ -82,7 +82,7 @@ export function Hero({
           </Link>
           <a
             href="#servicos"
-            className="inline-flex h-14 items-center justify-center rounded-full border border-gold/60 px-8 text-base font-semibold text-gold transition hover:bg-bronze-600/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="inline-flex h-14 items-center justify-center rounded-full border border-ink-950/20 px-8 text-base font-semibold text-bronze-700 transition hover:bg-ink-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             Ver serviços
           </a>
@@ -90,16 +90,16 @@ export function Hero({
 
         <dl className="mt-10 grid w-full max-w-md grid-cols-2 gap-5 border-t border-gold/50 pt-5">
           <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold">
+            <dt className="text-[10px] font-semibold uppercase tracking-[0.25em] text-ink-950">
               Endereço
             </dt>
-            <dd className="mt-1 text-sm text-parchment-100">{street}</dd>
+            <dd className="mt-1 text-sm text-ink-950/90">{street}</dd>
           </div>
           <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold">
+            <dt className="text-[10px] font-semibold uppercase tracking-[0.25em] text-ink-950">
               Funcionamento
             </dt>
-            <dd className="mt-1 text-sm text-parchment-100">
+            <dd className="mt-1 text-sm text-ink-950/90">
               {openDaysLabel(hours)}
             </dd>
           </div>

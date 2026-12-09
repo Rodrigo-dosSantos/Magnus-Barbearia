@@ -9,7 +9,7 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-gold/50 bg-ink-950/92 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-ink-950/10 bg-gold backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <Link
           href="/"
@@ -17,17 +17,17 @@ export function SiteHeader() {
         >
           <CrownMark className="h-9 w-9 text-gold" />
           <span className="leading-none">
-            <span className="block font-display text-lg tracking-[0.08em] text-parchment-100">
+            <span className="block font-display text-lg tracking-[0.08em] text-ink-950">
               MAGNUS
             </span>
-            <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.4em] text-parchment-400">
+            <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.4em] text-ink-950/70">
               Barbearia
             </span>
           </span>
         </Link>
 
         <nav
-          className="hidden items-center gap-6 text-sm font-medium text-parchment-400 md:flex"
+          className="hidden items-center gap-6 text-sm font-medium text-ink-950/70 md:flex"
           aria-label="Seções do site"
         >
           {links.map((link) => (
@@ -43,7 +43,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <details className="relative md:hidden">
-            <summary className="flex h-11 cursor-pointer list-none items-center rounded-full border border-bronze-600/80 px-4 text-sm font-semibold text-parchment-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold [&::-webkit-details-marker]:hidden">
+            <summary className="flex h-11 cursor-pointer list-none items-center rounded-full border border-bronze-600/80 px-4 text-sm font-semibold text-ink-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold [&::-webkit-details-marker]:hidden">
               Menu
             </summary>
             <nav
@@ -54,7 +54,7 @@ export function SiteHeader() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="rounded-lg px-3 py-3 text-sm font-medium text-parchment-400 hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="rounded-lg px-3 py-3 text-sm font-medium text-ink-950/70 hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   {link.label}
                 </a>

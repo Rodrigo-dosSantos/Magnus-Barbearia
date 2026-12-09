@@ -17,7 +17,7 @@ export function PlanSection({
   }
 
   return (
-    <section id="plano" className="relative overflow-hidden bg-ink-gradient py-16 sm:py-20">
+    <section id="plano" className="relative overflow-hidden bg-gold py-16 sm:py-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-40"
@@ -33,7 +33,7 @@ export function PlanSection({
             title="Plano mensal"
             description="Atendimentos inclusos, pagamento na barbearia e horário marcado por você."
           />
-          <CrownMark className="h-14 w-14 text-gold/70" />
+          <CrownMark className="h-14 w-14 text-bronze-700/70" />
         </div>
 
         <CrownRule className="mt-8" />
@@ -51,29 +51,29 @@ export function PlanSection({
             return (
               <article
                 key={plan.id}
-                className="flex flex-col rounded-3xl border border-gold/60 bg-bronze-600/15 p-6"
+                className="flex flex-col rounded-3xl border border-gold/60 bg-ink-950/10 p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h3 className="font-display text-2xl text-gold">
+                    <h3 className="font-display text-2xl text-bronze-700">
                       {plan.name}
                     </h3>
-                    <p className="mt-1 text-sm text-parchment-400">
+                    <p className="mt-1 text-sm text-gold/70">
                       {plan.quota} atendimentos a cada {plan.cycleDays} dias
                     </p>
                   </div>
-                  <p className="font-display text-3xl text-gold">
+                  <p className="font-display text-3xl text-bronze-700">
                     {formatPrice(plan.priceCents)}
                   </p>
                 </div>
 
                 {plan.description ? (
-                  <p className="mt-3 text-sm leading-relaxed text-parchment-400">
+                  <p className="mt-3 text-sm leading-relaxed text-gold/70">
                     {plan.description}
                   </p>
                 ) : null}
 
-                <ul className="mt-4 flex-1 space-y-2 text-sm text-parchment-400">
+                <ul className="mt-4 flex-1 space-y-2 text-sm text-gold/70">
                   {plan.services.length === 0 ? (
                     <li>Serviços cobertos informados na barbearia.</li>
                   ) : (
@@ -93,12 +93,12 @@ export function PlanSection({
                   href={buildWhatsAppUrl(settings.shopWhatsappE164, message)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-gold-gradient px-6 text-sm font-semibold text-ink-950 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-ink-950 px-6 text-sm font-semibold text-gold transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   Quero assinar
                 </a>
 
-                <p className="mt-3 text-xs text-parchment-400">
+                <p className="mt-3 text-xs text-gold/70">
                   O barbeiro ativa o plano no seu cadastro.
                 </p>
               </article>
@@ -107,10 +107,10 @@ export function PlanSection({
 
           {plans.length === 1 ? (
             <aside className="rounded-3xl border border-gold/60 bg-bronze-600/10 p-6">
-              <h3 className="font-display text-xl text-gold">
+              <h3 className="font-display text-xl text-bronze-700">
                 Sobre o plano
               </h3>
-              <ul className="mt-4 space-y-3 text-sm leading-relaxed text-parchment-400">
+              <ul className="mt-4 space-y-3 text-sm leading-relaxed text-gold/70">
                 <li>Pagamento na barbearia, fora do sistema.</li>
                 <li>O barbeiro ativa o plano no seu cadastro.</li>
                 <li>
@@ -118,7 +118,7 @@ export function PlanSection({
                 </li>
                 <li>Você agenda o horário como qualquer outro serviço.</li>
               </ul>
-              <p className="mt-5 text-xs leading-relaxed text-parchment-400">
+              <p className="mt-5 text-xs leading-relaxed text-gold/70">
                 Combos podem consumir mais de um uso; o barbeiro confirma antes
                 de ativar.
               </p>
