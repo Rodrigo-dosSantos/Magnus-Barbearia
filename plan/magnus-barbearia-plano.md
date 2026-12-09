@@ -2,7 +2,7 @@
 
 > **Para agentes:** sub-skill obrigatória: `executing-plans` (execução nativa escolhida em 27/11/2026). Passos em checkbox para rastreio.
 
-**Objetivo:** entregar o sistema de agendamento real da Magnus em `magnus-barbearia-rs.vercel.app`, com reserva pública, entrega no WhatsApp e admin multi-barbeiro.
+**Objetivo:** entregar o sistema de agendamento real da Magnus em `https://magnus-barbearia-rs.vercel.app` (produção desde 05/12/2026), com reserva pública, entrega no WhatsApp e admin multi-barbeiro.
 
 **Arquitetura:** monólito Next.js 15 (App Router) com Postgres/Neon, domínio de agenda em funções puras testadas, escrita de reserva transacional e constraint de exclusão no banco como garantia final contra dupla reserva.
 
@@ -24,7 +24,7 @@
 
 **WhatsApp:** reserva `PENDING` no site → página de confirmação com botão verde → conversa do barbeiro com código, serviço, data/hora, nome, telefone e plano.
 
-**Visual:** dourado `#D2A959` → `#C69A4F`, azul-marinho `#0C2840`, verde `#94C73E` → `#5AA540`; 60% superfícies da família dourada, 30% marinho, 10% verde; neutros branco/creme. Texto branco sobre verde proibido. Títulos Cinzel, interface Inter. Logo PNG só sobre marinho; monograma SVG para UI clara.
+**Visual (atualizado em 08/12/2026 — retheme reverso):** sistema baseado na nova distribuição de peso da paleta: dourado `#AE7C3B` (50%), bronze `#5E492B` (26%), bronze-claro `#654421` (13%), preto `#000000` (3%), preto-quente `#040200` (8%). Superfície dominante agora em `gold`, contrastes ajustados. CTA e elementos de destaque adaptados. Títulos Cinzel, UI Inter. Texto sobre dourado ajustado para garantir AA de contraste.
 
 **Fora de escopo:** pagamento, lembretes automáticos, app nativo, login de cliente, fidelidade, estoque, multi-tenant.
 
@@ -35,7 +35,7 @@
 - Fuso `America/Sao_Paulo`; todos os instantes persistidos em `timestamptz`.
 - Grade 30 min; horizonte 30 dias; antecedência 60 min; expiração de pendente 24 h — valores vivos em `settings`, com esses padrões.
 - Sem pagamento, sem API oficial/não oficial de WhatsApp, sem envio de e-mail, sem login de cliente, single-tenant.
-- Paleta exata acima; texto branco sobre verde proibido (contraste 2:1).
+- Paleta exata conforme "Paleta de cores.md" (sistema escuro); texto branco sobre verde proibido (contraste 2:1 — não se aplica ao novo sistema, mas mantido como guarda).
 - Node 22, pnpm, TypeScript `strict`, nenhuma dependência paga.
 - Toda mutação valida no servidor com Zod; nenhum horário enviado pelo cliente é confiado.
 - Toda action retorna `ActionResult<T>`; nenhuma exceção crua chega à UI.
@@ -115,15 +115,30 @@ Regra de convivência: nada em `components/` fala com o banco; páginas server c
 **Passos:**
 
 - [ ] **1.1** `git init` e criar `package.json` com scripts `dev`, `build`, `lint`, `typecheck`, `test`, `test:unit`, `test:db`, `e2e`, `db:generate`, `db:migrate`, `db:seed`. Dependências exatas: `next@15`, `react@19`, `react-dom@19`, `tailwindcss@4`, `@tailwindcss/postcss`, `drizzle-orm`, `postgres`, `next-auth@5`, `bcryptjs`, `zod`, `date-fns`, `date-fns-tz`, `clsx`, `tailwind-merge`, `lucide-react`, `tsx`, `dotenv`; dev: `typescript`, `@types/node`, `@types/react`, `@types/react-dom`, `@types/bcryptjs`, `vitest`, `drizzle-kit`, `eslint`, `eslint-config-next`, `@playwright/test`, `@axe-core/playwright`.
-- [ ] **1.2** Criar `app/globals.css` com tokens exatos: `--gold-500:#D2A959`, `--gold-600:#C69A4F`, `--navy-900:#0C2840`, `--green-500:#94C73E`, `--green-600:#5AA540`, `--cream:#FBF6EC`, `--sand:#F3E7CF`, `--danger:#B4472F`; utilitários `bg-gold-gradient`, `bg-green-gradient`, `text-balance`. Fontes via `next/font/google`: Cinzel (títulos) e Inter (UI), expostas como `--font-display` e `--font-sans`.
+- [ ] **1.2** Criar `app/globals.css` com tokens exatos (retheme 08/12/2026): `--gold:#AE7C3B` (50%), `--bronze-700:#5E492B` (26%), `--bronze-600:#654421` (13%), `--ink-950:#000000` (3%), `--ink-900:#040200` (8%); rampa de texto `--parchment-50:#F8F2E6`, `--parchment-100:#ECE0CC`, `--parchment-300:#D3C1A0`, `--parchment-400:#A8967A`, `--parchment-600:#7B6B56`; perigo `--danger:#E08A6B`; utilitários `bg-gold-gradient`, `bg-ink-gradient`, `text-balance`; `ring-offset-color: var(--ink-950)` forçado. Fontes via `next/font/google`: Cinzel (títulos) e Inter (UI), expostas como `--font-display` e `--font-sans`. `color-scheme: dark` no `:root`.
 - [ ] **1.3** Criar `lib/color.ts` com `contrastRatio` (WCAG) e `tests/theme/contrast.test.ts`:
 
 ```ts
-it('dourado sobre marinho passa AA', () => {
-  expect(contrastRatio('#D2A959', '#0C2840')).toBeGreaterThanOrEqual(4.5)
+it('dourado sobre as superficies escuras passa AA', () => {
+  expect(contrastRatio('#AE7C3B', '#000000')).toBeGreaterThanOrEqual(4.5)
+  expect(contrastRatio('#AE7C3B', '#040200')).toBeGreaterThanOrEqual(4.5)
 })
-it('branco sobre verde reprova — proibido na UI', () => {
-  expect(contrastRatio('#FFFFFF', '#94C73E')).toBeLessThan(3)
+it('texto escuro sobre o dourado passa AA (CTA)', () => {
+  expect(contrastRatio('#000000', '#AE7C3B')).toBeGreaterThanOrEqual(4.5)
+})
+it('texto claro sobre o dourado reprova — CTA precisa de texto escuro', () => {
+  expect(contrastRatio('#ECE0CC', '#AE7C3B')).toBeLessThan(4.5)
+})
+it('rampa de texto passa AA sobre o preto', () => {
+  expect(contrastRatio('#ECE0CC', '#000000')).toBeGreaterThanOrEqual(4.5)
+  expect(contrastRatio('#A8967A', '#000000')).toBeGreaterThanOrEqual(4.5)
+})
+it('estado de erro passa AA sobre o preto', () => {
+  expect(contrastRatio('#E08A6B', '#000000')).toBeGreaterThanOrEqual(4.5)
+})
+it('marrons sao linha e fundo, nao texto', () => {
+  expect(contrastRatio('#5E492B', '#000000')).toBeLessThan(4.5)
+  expect(contrastRatio('#654421', '#000000')).toBeLessThan(4.5)
 })
 ```
 
@@ -450,9 +465,9 @@ Aguardo sua confirmação.
 **Passos:**
 
 - [ ] **11.1** Obter 3 fotos de barbearia com licença Unsplash para `public/images/` e registrar autor/URL em `CREDITS.md`; se não houver rede, usar gradientes/textura e deixar o espaço marcado para substituição. Nunca copiar do Instagram.
-- [ ] **11.2** Montar seções: hero marinho com logo; faixa de serviços e preços (do banco, oculta se vazio); plano mensal com CTA para o WhatsApp da loja; "como funciona" em 3 passos; galeria + link para `instagram.com/magnus._barbearia`; endereço com mapa embed (`maps.google.com/maps?q=...&output=embed`), horários formatados; rodapé.
-- [ ] **11.3** Aplicar proporção 60/30/10: superfícies creme/areia com dourado em molduras e detalhes (60), blocos marinho (30), verde só em CTA e sucesso (10). Títulos Cinzel; corpo Inter; nenhum texto branco sobre verde.
-- [ ] **11.4** SEO: `metadata` com título/descrição/OG (logo), `LocalBusiness` JSON-LD com endereço, telefone, horário e `sameAs` do Instagram; `sitemap.ts` e `robots.ts` bloqueando `/admin` e `/agendar/confirmacao`.
+- [ ] **11.2** Montar seções: hero escuro (`bg-ink-gradient`) com logo centrada acima do título; faixa de serviços e preços (do banco, oculta se vazio) agrupada por Individual/Combo com ordem alfabética; plano mensal com CTA para o WhatsApp da loja (sem "como funciona" — removido em 05/12/2026); galeria reduzida a 2 fotos + link para `instagram.com/magnus._barbearia`; endereço com mapa embed (`maps.google.com/maps?q=...&output=embed`), horários formatados; rodapé com Instagram, WhatsApp e Área da equipe (sem "Agendar horário" — removido em 05/12/2026). Header sem botão "Agendar" (mantido só o CTA do hero) — removido em 05/12/2026.
+- [ ] **11.3** Aplicar proporção da nova distribuição de peso (retheme reverso): `gold` dominante (50%), `bronze-700` (26%), `bronze-600` (13%), `ink-950` (3%), `ink-900` (8%). Títulos Cinzel; corpo Inter; nenhum texto branco sobre verde. CTA usa `ink-950` sobre `gold-gradient` para legibilidade.
+- [ ] **11.4** SEO: `metadata` com título/descrição/OG (logo), `LocalBusiness` JSON-LD com endereço, telefone, horário e `sameAs` do Instagram; `sitemap.ts` e `robots.ts` bloqueando `/admin` e `/agendar/confirmacao`. Domínio canônico `https://magnus-barbearia-rs.vercel.app` (domínios `magnus-barbearia.vercel.app` e `magnus-barbearia-kappa.vercel.app` removidos — pertenciam a outros projetos).
 - [ ] **11.5** Acessibilidade: hierarquia de headings, alt descritivo, foco visível, menu mobile por teclado, `prefers-reduced-motion`; rodar `@axe-core/playwright` na home e no wizard sem violações críticas.
 - [ ] **11.6** Performance: `next/image` com dimensões, sem bibliotecas de animação pesadas; medir Lighthouse mobile (≥ 90 em performance e acessibilidade).
 - [ ] **11.7** Testes e2e de conteúdo: preços vêm do banco (semear um serviço de teste), nenhum texto "R$" hardcoded, links de Instagram/WhatsApp/mapa corretos. Commitar: `feat(site): landing, seo and accessibility`.
@@ -477,8 +492,8 @@ Aguardo sua confirmação.
 - [ ] **12.2** Implementar a rota e `vercel.json` com cron diário `0 3 * * *`; documentar que o plano Hobby permite cron diário e que a varredura transacional do booking cobre o intervalo.
 - [ ] **12.3** Playwright: fluxo público completo (serviço → barbeiro → data → hora → nome/telefone → confirmação → URL do WhatsApp com texto esperado) e fluxo admin (login → confirmar pendente → aparece na agenda → cancelar). Rodar contra banco de teste semeado.
 - [ ] **12.4** CI: serviço `postgres:16`, migrações, typecheck, lint, `test:unit`, `test:db`, build e Playwright; cache do pnpm.
-- [ ] **12.5** Criar projeto Neon, aplicar migrações no banco de produção, rodar seed do dono e configurar envs na Vercel (`DATABASE_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST=true`, `OWNER_*` apenas no seed, `CRON_SECRET`, `NEXT_PUBLIC_SITE_URL`).
-- [ ] **12.6** Deploy em `magnus-barbearia-rs.vercel.app`; smoke test: login do dono, cadastro de um serviço real, reserva pública e confirmação.
+- [ ] **12.5** Criar projeto Neon, aplicar migrações no banco de produção, rodar seed do dono e configurar envs na Vercel (`DATABASE_URL`, `AUTH_SECRET`, `AUTH_TRUST_HOST=true`, `OWNER_*` apenas no seed, `CRON_SECRET`, `NEXT_PUBLIC_SITE_URL=https://magnus-barbearia-rs.vercel.app`).
+- [ ] **12.6** Deploy em `https://magnus-barbearia-rs.vercel.app` (já em produção desde 05/12/2026); smoke test: login do dono, cadastro de um serviço real, reserva pública e confirmação.
 - [ ] **12.7** README/runbook: como rodar local, migrar, semear, redefinir senha, restaurar backup lógico semanal e trocar fotos/domínio. Commitar: `chore: deploy, cron and e2e`.
 
 **Pronto quando:** produção no ar, cron protegido, E2E verde e runbook escrito.
@@ -491,6 +506,8 @@ Aguardo sua confirmação.
 - **Consistência de nomes:** `getAvailableSlots`, `createPublicBooking`, `expireStalePending`, `buildWhatsAppUrl`, `getPlanEligibility`, `consumeQuota`/`refundQuota`, `assertTransition`, `ActionResult` definidos uma vez e reutilizados.
 - **Foco de revisão:** cada um dos 5 itens tem teste na tarefa dona do código (T6, T6, T6/T8, T10, T7).
 - **Fora de escopo preservado:** nenhuma tarefa cria pagamento, lembrete automático, login de cliente ou multi-tenant.
+- **Paleta:** retheme reverso em 08/12/2026 para a nova distribuição de peso (gold dominante). Testes de contraste em `tests/theme/contrast.test.ts` validados.
+- **Landing:** seções "Como Funciona" removida, botão "Agendar" do header removido, link "Agendar horário" do footer removido, hero usa logo da marca (`/images/logo.png`) com `object-contain`, galeria reduzida a 2 fotos (tudo em 05/12/2026).
 
 ## Execução
 

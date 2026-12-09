@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand primitives — "Paleta de cores.md" */
-  --color-ink-950: #000000; /* 26% */
-  --color-ink-900: #040200; /* 50% */
-  --color-bronze-700: #5e492b; /* 3% */
-  --color-bronze-600: #654421; /* 8% */
-  --color-gold: #ae7c3b; /* 13% */
+  /* Brand primitives — Atualizado 08/12/2026 */
+  /* Nova distribuição de peso */
+  --color-gold: #ae7c3b;        /* 50% - Dominante */
+  --color-bronze-700: #5e492b;  /* 26% */
+  --color-bronze-600: #654421;  /* 13% */
+  --color-ink-950: #000000;     /* 3% */
+  --color-ink-900: #040200;     /* 8% */
 
-  /* Foreground ramp — warm neutrals derived from #ae7c3b */
+  /* Foreground ramp — Ajustado para contraste com novo dominante #ae7c3b */
   --color-parchment-50: #f8f2e6;
   --color-parchment-100: #ece0cc;
   --color-parchment-300: #d3c1a0;
@@ -34,8 +35,8 @@
   }
 
   ::selection {
-    background: var(--color-gold);
-    color: var(--color-ink-950);
+    background: var(--color-ink-950);
+    color: var(--color-gold);
   }
 
   body {
