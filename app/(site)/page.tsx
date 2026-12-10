@@ -18,12 +18,12 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://magnus-barbearia-rs.vercel.app";
 
 export const metadata: Metadata = {
-  title: "Magnus Barbearia — agendamento em Caxias do Sul",
+  title: "Magnus Barbearia — Agendamento",
   description:
     "Corte, barba e plano mensal na Cidade Nova. Escolha seu horário online e confirme com o barbeiro no WhatsApp.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Magnus Barbearia — agendamento em Caxias do Sul",
+    title: "Magnus Barbearia — Agendamento",
     description:
       "Corte, barba e plano mensal na Cidade Nova. Escolha seu horário online e confirme com o barbeiro no WhatsApp.",
     type: "website",
