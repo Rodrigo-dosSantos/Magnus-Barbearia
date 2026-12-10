@@ -54,7 +54,7 @@ export function SiteHeader() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="rounded-lg px-3 py-3 text-sm font-medium text-ink-950/70 hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="rounded-lg px-3 py-3 text-sm font-medium text-parchment-100 transition hover:bg-gold/10 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   {link.label}
                 </a>
