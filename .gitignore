@@ -12,3 +12,4 @@ playwright-report/
 .vercel
 .env*
 .env*.local
+personal token.md
